@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-11-28 · Diagramas de las etapas 2 a 6
+
+- `docs/01-ia-generativa-y-programacion-agentica.md`: se agregaron 17 diagramas SVG en `docs/img/`, con el mismo estilo que el de la Etapa 1 y texto alternativo descriptivo.
+  - Reemplazan diagramas ASCII: historial del chat, capas del contexto, RAG, uso de herramientas, ciclo del agente (con el espectro de autonomía), subagentes, harness, flujo base e integración.
+  - Son material nuevo: MCP, carga progresiva de skills, hooks en la sesión del agente, ciclo de TDD, nivel de especificación según el riesgo, fases de SDD con aprobación humana, escalera antes de escribir código y línea de tiempo de conceptos (2017 a 2026).
+- Se mantienen como bloques de código los árboles de carpetas, el ejemplo de `SKILL.md`, el código C# y los dos diagramas de la Etapa 8.
+
+## 2026-11-28 · Revisión de estilo académico
+
+- `docs/01-ia-generativa-y-programacion-agentica.md`: se reescribió la prosa en un registro formal y académico, siguiendo las pautas de la skill *humanizer* (blader/humanizer, v4.0.0). Los títulos de las secciones describen su contenido, los enunciados telegráficos pasaron a oraciones completas y se quitaron negritas decorativas, separadores horizontales y guiones usados como conectores. No cambiaron los datos, las fechas, las cifras, el código ni los destinos de los enlaces.
+- Se agregó la sección «Cómo citar este documento», con la referencia en formato APA 7.
+- Cambiaron dos anclas internas: `#las-diez-prácticas-p1-p10` y `#novedades-posteriores-a-la-clase-octubre-y-noviembre-de-2026`.
+
 ## 2026-11-28 · Diagrama de la Etapa 1
 
 - `docs/01-ia-generativa-y-programacion-agentica.md`: el diagrama ASCII de la predicción del siguiente token (Etapa 1) se reemplazó por una imagen SVG con el ejemplo `int total = a +` recorriendo cada etapa.

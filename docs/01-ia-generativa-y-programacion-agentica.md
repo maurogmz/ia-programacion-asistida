@@ -1,13 +1,11 @@
 # IA generativa y programación agéntica (2026)
 
-> Material de consulta de **Complejidad Temporal y Patrones de Diseño (CTyPDS)** · Ingeniería en Informática · UNAJ
-> Autor: Ing. Mauro Gómez · Basado en la presentación *IA generativa y programación agéntica en 2026* (2.º cuatrimestre de 2026), ampliada con novedades hasta el **28/11/2026**.
+> Material de consulta de la asignatura Complejidad Temporal y Patrones de Diseño (CTyPDS), Ingeniería en Informática, Universidad Nacional Arturo Jauretche (UNAJ).
+> Autor: Ing. Mauro Gómez. Basado en la presentación *IA generativa y programación agéntica en 2026* (segundo cuatrimestre de 2026), con información actualizada al 28/11/2026.
 
-Este documento recorre el mismo camino que la clase: **qué es y cómo funciona** un modelo (etapas 1–3), **cómo se usa con criterio** (etapas 4–5) y **síntesis y aplicación** (etapas 6–8). Al final se agregan las novedades posteriores a la clase y conceptos nuevos que conviene conocer.
+El documento sigue el orden de la clase. Las etapas 1 a 3 explican qué es un modelo de lenguaje y cómo funciona; las etapas 4 y 5 tratan su uso con criterio profesional; las etapas 6 a 8 sintetizan los conceptos y los aplican a un caso. Las secciones finales reúnen las novedades posteriores a la clase, conceptos complementarios, un glosario y las fuentes.
 
-**Regla de lectura:** los *conceptos* se mantienen; los *nombres de modelos, versiones y comandos* cambian cada semana. Toda tabla con fechas vale para la fecha indicada.
-
----
+Los conceptos aquí descriptos tienden a mantenerse, mientras que los nombres de modelos, las versiones y los comandos cambian con frecuencia semanal. Por ese motivo, cada tabla que menciona productos indica la fecha a la que corresponde su contenido.
 
 ## Índice
 
@@ -19,40 +17,40 @@ Este documento recorre el mismo camino que la clase: **qué es y cómo funciona*
 6. [Cuándo apareció cada concepto](#etapa-6--cuándo-apareció-cada-concepto)
 7. [Dos herramientas, una misma tarea](#etapa-7--dos-herramientas-una-misma-tarea)
 8. [Caso integrador: agenda de consultas](#etapa-8--caso-integrador-agenda-de-consultas-de-la-cátedra)
-9. [Las diez prácticas (P1–P10)](#las-diez-prácticas-p1p10)
-10. [Novedades posteriores a la clase (oct–nov 2026)](#novedades-posteriores-a-la-clase-octubrenoviembre-2026)
+9. [Las diez prácticas (P1-P10)](#las-diez-prácticas-p1-p10)
+10. [Novedades posteriores a la clase (octubre y noviembre de 2026)](#novedades-posteriores-a-la-clase-octubre-y-noviembre-de-2026)
 11. [Conceptos complementarios](#conceptos-complementarios)
 12. [Glosario](#glosario)
 13. [Fuentes](#fuentes)
-
----
+14. [Cómo citar este documento](#cómo-citar-este-documento)
 
 ## Etapa 1 · Cómo funciona un modelo de lenguaje
 
-**Se definen:** token · modelo de lenguaje · ventana de contexto · alucinación
+Conceptos definidos en esta etapa: token, modelo de lenguaje, ventana de contexto y alucinación.
 
-### Un LLM genera texto prediciendo el siguiente token
+### Generación de texto por predicción del siguiente token
 
-Un **modelo de lenguaje** (LLM, *Large Language Model*) no "busca" respuestas: **predice el próximo token** a partir de todos los anteriores y repite el proceso hasta completar la respuesta.
+Un **modelo de lenguaje** de gran tamaño (LLM, *Large Language Model*) produce texto prediciendo el próximo token a partir de todos los anteriores, y repite esa operación hasta completar la respuesta. A diferencia de un buscador, no recupera respuestas almacenadas.
 
 ![Diagrama en cinco etapas: Entrada (texto escrito hasta ahora) → Tokens (el texto se parte en unidades) → Transformer (pondera cada token según los anteriores) → Probabilidades (una por cada token candidato) → Token elegido (se agrega al final del texto). Una flecha de regreso indica que el proceso se repite con el texto ampliado hasta completar la respuesta. Ejemplo: con «int total = a +» el modelo asigna probabilidades a b, 1, c… y elige b.](img/etapa1-prediccion-del-siguiente-token.svg)
 
-Ejemplo: con el texto `int total = a + ▮`, el modelo asigna probabilidades a candidatos como `b`, `1`, `c`… y elige uno (en el diagrama, los porcentajes son ilustrativos).
+Por ejemplo, ante el texto `int total = a + ▮`, el modelo asigna una probabilidad a cada candidato posible (`b`, `1`, `c`, entre otros) y elige uno. Los porcentajes del diagrama son ilustrativos.
 
-- **Token:** unidad en la que se parte el texto (una palabra, parte de una palabra o un símbolo).
-- **Transformer:** arquitectura de red neuronal que pondera cada token según los anteriores (mecanismo de *atención*; Vaswani et al., 2017).
+Un **token** es la unidad en la que se divide el texto: puede ser una palabra, una parte de una palabra o un símbolo. El **Transformer** es la arquitectura de red neuronal que usan estos modelos; mediante el mecanismo de *atención*, pondera cada token en función de los anteriores (Vaswani et al., 2017).
 
-### Lo que no está en la ventana de contexto no existe para el modelo
+### Ventana de contexto, temperatura y fecha de corte
 
-| Concepto | Qué es | Consecuencia práctica |
+| Concepto | Definición | Consecuencia práctica |
 |---|---|---|
-| **Ventana de contexto** | Todo lo que el modelo recibe en una interacción, medido en tokens. Capacidad limitada. | La información posterior al entrenamiento, o propia del proyecto, **solo llega al modelo si entra por el contexto**. |
-| **Temperatura** | Grado de azar al elegir el próximo token. | Explica por qué un mismo pedido da respuestas distintas. |
-| **Fecha de corte** | Último momento cubierto por el entrenamiento. | Lo aprendido queda fijo; lo nuevo hay que aportarlo. |
+| Ventana de contexto | Conjunto de información que el modelo recibe en una interacción, medido en tokens. Su capacidad es limitada. | La información posterior al entrenamiento, o propia de un proyecto, solo llega al modelo si se incluye en el contexto. |
+| Temperatura | Grado de aleatoriedad en la elección del próximo token. | Explica por qué un mismo pedido produce respuestas distintas. |
+| Fecha de corte | Último momento cubierto por los datos de entrenamiento. | Lo aprendido queda fijo; la información más reciente debe aportarse en el contexto. |
 
-> **Actualización (nov 2026):** varios modelos de razonamiento recientes **no aceptan** ajustar `temperature`, `top_p` o `top_k` (p. ej., Claude Fable 5.2 razona siempre y se recomienda omitirlos). La aleatoriedad sigue existiendo, pero la controla el proveedor. Ver [Esfuerzo de razonamiento](#1-esfuerzo-de-razonamiento).
+Al 28/11/2026, varios modelos de razonamiento recientes no admiten que el usuario ajuste `temperature`, `top_p` o `top_k`. En el caso de Claude Fable 5.2, el modelo razona siempre y el proveedor recomienda omitir esos parámetros. La aleatoriedad persiste, pero queda bajo el control del proveedor (véase [Esfuerzo de razonamiento](#1-esfuerzo-de-razonamiento)).
 
-### Una alucinación es una respuesta falsa con apariencia correcta
+### Alucinaciones
+
+Una **alucinación** es una respuesta falsa que tiene apariencia correcta. El siguiente fragmento, sugerido por un modelo, invoca un método inexistente:
 
 ```csharp
 // Sugerencia del modelo
@@ -61,19 +59,15 @@ lista.SortDescendingFast();   // ❌ no existe en .NET: no compila
 Console.WriteLine(lista[0]);
 ```
 
-Se detecta **verificando**:
-
-1. **Compilar:** el error aparece antes de ejecutar.
-2. **Ejecutar los tests:** comprueban el comportamiento pedido.
-3. **Consultar la documentación oficial** ante cualquier API dudosa.
+Las alucinaciones se detectan mediante verificación. La compilación revela el error antes de ejecutar el programa; los tests comprueban que el comportamiento coincida con lo pedido; y la documentación oficial permite confirmar la existencia de cualquier API dudosa.
 
 > **P1 · Toda salida se verifica.**
 
-### Familias de modelos por costo y capacidad
+### Familias de modelos según costo y capacidad
 
-Cada proveedor ofrece una familia: un modelo de **mayor capacidad**, uno de **uso general** y uno de **bajo costo y alto volumen**. **El modelo se elige por tarea**; los criterios se mantienen aunque la tabla cambie en semanas.
+Cada proveedor ofrece una familia de modelos compuesta, en general, por uno de mayor capacidad, uno de uso general y uno de bajo costo orientado a grandes volúmenes. La elección del modelo depende de la tarea, y ese criterio sigue siendo válido aunque los productos de la tabla cambien en pocas semanas.
 
-**Tabla de la clase (octubre de 2026):**
+Modelos vigentes en la fecha de la clase (octubre de 2026):
 
 | Proveedor | Mayor capacidad | Uso general | Bajo costo y alto volumen |
 |---|---|---|---|
@@ -81,111 +75,75 @@ Cada proveedor ofrece una familia: un modelo de **mayor capacidad**, uno de **us
 | OpenAI | GPT-6 Astra | GPT-6.1 Sol (por defecto en Codex CLI, 07/10) | GPT-6 Luna (22/09) |
 | Google | Gemini 3.1 Pro (vista previa) | Gemini 3.8 Flash (02/09) | Gemini 3.5 Flash-Lite (21/07) |
 
-**Tabla actualizada (28/11/2026):** ver [Modelos lanzados en noviembre de 2026](#modelos-lanzados-en-noviembre-de-2026).
-
----
+La tabla actualizada al 28/11/2026 se encuentra en [Modelos lanzados en noviembre de 2026](#modelos-lanzados-en-noviembre-de-2026).
 
 ## Etapa 2 · Cómo se le comunica una tarea al modelo
 
-**Se definen:** chat · prompt · indicaciones · ingeniería de contexto · RAG
+Conceptos definidos en esta etapa: chat, prompt, indicaciones, ingeniería de contexto y RAG.
 
-### Un chat reenvía todo el historial en cada turno
+### El historial de un chat
 
-El modelo **no recuerda** entre turnos: la aplicación reenvía el historial completo junto con el nuevo pedido.
+El modelo no conserva memoria entre turnos. En cada turno, la aplicación de chat le reenvía el historial completo junto con el nuevo pedido:
 
-```
-Turno 1: [prompt₁]
-Turno 2: [prompt₁, respuesta₁, prompt₂]
-Turno 3: [prompt₁, respuesta₁, prompt₂, respuesta₂, prompt₃]   ← la ventana se llena
-```
+![Tres filas, una por turno: en el turno 1 el modelo recibe prompt 1; en el turno 2, prompt 1, respuesta 1 y prompt 2; en el turno 3, cinco bloques que ocupan el 96 % de la ventana de contexto](img/etapa2-historial-del-chat.svg)
 
-- **Prompt:** el pedido de cada turno.
-- Cuanto más largo el historial, más ruido y más costo; la calidad puede **degradarse**.
+Se denomina **prompt** al pedido de cada turno. A medida que el historial crece, aumentan el ruido y el costo, y la calidad de las respuestas puede degradarse.
 
 > **P2 · Si la conversación se degrada, se abre una sesión nueva con un resumen de lo decidido.**
 
-### Un buen prompt indica objetivo, contexto, restricciones y criterio de éxito
+### Estructura de un buen prompt
+
+Un prompt bien formulado indica el objetivo, el contexto, las restricciones, el criterio de éxito y el formato esperado de la respuesta. La comparación siguiente muestra la diferencia:
 
 | Pedido vago | Pedido claro |
 |---|---|
-| `Resolver el ejercicio 4.` | **Objetivo:** implementar `OrdenPorDuracion` como Strategy en C#.<br>**Contexto:** `Playlist.cs` y `Cancion.cs`.<br>**Restricciones:** sin LINQ; no modificar `Cancion`.<br>**Éxito:** pasan los tests de `PlaylistTests`.<br>**Formato:** plan y complejidad antes del código. |
-| El modelo debe adivinar lenguaje, restricciones y forma de verificación. | Nada queda librado a la suposición. |
+| `Resolver el ejercicio 4.` | Objetivo: implementar `OrdenPorDuracion` como Strategy en C#.<br>Contexto: `Playlist.cs` y `Cancion.cs`.<br>Restricciones: sin LINQ; no modificar `Cancion`.<br>Éxito: pasan los tests de `PlaylistTests`.<br>Formato: plan y complejidad antes del código. |
+| El modelo debe suponer el lenguaje, las restricciones y la forma de verificación. | Ningún aspecto queda librado a la suposición. |
 
-Plantilla: **Objetivo · Contexto · Restricciones · Criterio de éxito · Formato.**
+### Capas del contexto
 
-### El modelo responde a todo su contexto, organizado en capas
+El modelo responde a todo el contexto que recibe, el cual se organiza en capas:
 
-```
-┌───────────────────────────────┐
-│ Indicaciones del sistema      │ ← las define la aplicación
-│ Indicaciones del proyecto     │ ← las define el equipo (AGENTS.md, CLAUDE.md)
-│ Documentos aportados          │ ← archivos, fragmentos, resultados de herramientas
-│ Historial                     │ ← turnos anteriores
-│ Pedido actual                 │ ← el prompt de este turno
-└───────────────────────────────┘
-   Todas las capas compiten por el mismo espacio.
-```
+![Ventana de contexto con cinco capas apiladas: indicaciones del sistema (las define la aplicación), indicaciones del proyecto (las define el equipo en AGENTS.md o CLAUDE.md), documentos aportados, historial y pedido actual; todas compiten por el mismo espacio](img/etapa2-capas-del-contexto.svg)
 
-**Ingeniería de contexto:** decidir qué entra al contexto y qué queda afuera. **Más ruido produce peores respuestas.** (El término se popularizó en junio de 2025 como evolución de "ingeniería de prompts".)
+La **ingeniería de contexto** consiste en decidir qué información entra al contexto y cuál queda afuera, ya que el ruido adicional empeora las respuestas. El término se popularizó en junio de 2025 como evolución de la "ingeniería de prompts".
 
-### RAG: el modelo consulta un corpus propio antes de responder
+### Generación aumentada por recuperación (RAG)
 
-**RAG** (*Retrieval-Augmented Generation*, generación aumentada por recuperación):
+En la técnica **RAG** (*Retrieval-Augmented Generation*), el modelo consulta un corpus propio antes de responder. El proceso tiene dos fases: una indexación, que se realiza una sola vez, y una consulta, que se repite con cada pregunta.
 
-```
-Indexación (una vez)
-  Corpus → Fragmentos → Embeddings → Índice
-  (documentos propios) (partes acotadas) (vectores de significado) (búsqueda por similitud)
+![RAG en dos fases. Indexación, una vez: corpus, fragmentos, embeddings e índice. Consulta, con cada pregunta: pregunta, búsqueda en el índice, contexto con pregunta y fragmentos, y respuesta con cita a la fuente](img/etapa2-rag.svg)
 
-Consulta (cada vez)
-  Pregunta → Búsqueda → Contexto → Respuesta
-  (del usuario) (fragmentos parecidos) (pregunta + fragmentos) (con cita a la fuente)
-```
-
-- **Corpus:** conjunto de documentos propios.
-- **Embedding:** vector numérico que representa el significado de un fragmento; textos parecidos quedan cerca.
+El **corpus** es el conjunto de documentos propios. Un **embedding** es un vector numérico que representa el significado de un fragmento, de modo que los textos de significado parecido quedan próximos entre sí.
 
 ### Modos de estudio y cuadernos con fuentes propias
 
-| Aplicación | Qué hace | Para qué conviene en la cursada |
+| Aplicación | Funcionamiento | Uso recomendado en la cursada |
 |---|---|---|
-| ChatGPT Study Mode | Guía con preguntas en lugar de dar la respuesta | Entender un tema nuevo paso a paso |
-| Claude Learning Mode | Insiste en el razonamiento propio del estudiante | Practicar la justificación de una solución |
-| Gemini Guided Learning | Explicaciones guiadas con preguntas de control | Repasar conceptos antes de una práctica |
-| NotebookLM | Responde solo con las fuentes cargadas (RAG) | Estudiar con las teóricas y prácticas de la materia |
-
----
+| ChatGPT Study Mode | Guía al estudiante con preguntas en lugar de dar la respuesta | Comprender un tema nuevo paso a paso |
+| Claude Learning Mode | Exige que el estudiante desarrolle su propio razonamiento | Practicar la justificación de una solución |
+| Gemini Guided Learning | Ofrece explicaciones guiadas con preguntas de control | Repasar conceptos antes de una práctica |
+| NotebookLM | Responde únicamente a partir de las fuentes cargadas (RAG) | Estudiar con las teóricas y prácticas de la materia |
 
 ## Etapa 3 · Del chat a la ejecución de tareas
 
-**Se definen:** uso de herramientas · agente · archivos de indicaciones · MCP · skills · hooks · subagentes · harness
+Conceptos definidos en esta etapa: uso de herramientas, agente, archivos de indicaciones, MCP, skills, hooks, subagentes y harness.
 
-### Uso de herramientas (*tool use* / *function calling*)
+### Uso de herramientas (*tool use* o *function calling*)
 
-El modelo **no ejecuta nada**: **solicita** acciones que un programa ejecuta.
+El modelo no ejecuta acciones por sí mismo: solicita acciones que luego ejecuta un programa.
 
-```
-1. Modelo   → solicita: ejecutar `dotnet test`
-2. Programa → ejecuta el comando
-3. Programa → devuelve: "2 tests fallan"
-4. Modelo   → responde con datos reales
-```
+![Diagrama de secuencia entre modelo, programa y entorno: el modelo solicita ejecutar dotnet test, el programa ejecuta el comando, el entorno devuelve que 2 tests fallan, el programa entrega el resultado al modelo y el modelo responde con datos reales](img/etapa3-uso-de-herramientas.svg)
 
-- **Herramienta:** función que el programa ofrece al modelo, con nombre y parámetros.
-- Los productos como Claude Code o Codex se llaman **herramientas de programación** (*coding agents*).
+Una **herramienta** es una función, con nombre y parámetros, que el programa pone a disposición del modelo. Productos como Claude Code o Codex se denominan **herramientas de programación** (*coding agents*).
 
-### Un agente repite planificar, actuar y observar
+### El ciclo del agente
 
-```
-        Planificar
-         ↗     ↘
-   Observar ← Actuar        (bucle hasta cumplir el objetivo)
-```
+![A la izquierda, el ciclo del agente: planificar, actuar y observar, en bucle hasta cumplir el objetivo. A la derecha, el espectro de autonomía en barras crecientes: autocompletado, chat, asistente en el editor y agente; más autonomía implica más supervisión necesaria](img/etapa3-ciclo-del-agente.svg)
 
-- **Agente:** modelo que trabaja **en bucle con herramientas** hasta cumplir un objetivo.
-- **Programación agéntica:** delegar tareas completas a un agente, **con supervisión humana**.
+Un **agente** es un modelo que trabaja en un ciclo de planificación, acción y observación, con acceso a herramientas, hasta cumplir un objetivo. La **programación agéntica** consiste en delegar tareas completas a un agente bajo supervisión humana.
 
-Espectro de autonomía: **Autocompletado → Chat → Asistente en el editor → Agente.** Más autonomía implica **más supervisión necesaria**.
+Las herramientas pueden ordenarse según su grado de autonomía, desde el autocompletado, pasando por el chat y el asistente integrado en el editor, hasta el agente. Cuanto mayor es la autonomía, mayor es la supervisión que requiere.
 
 ### Archivos de indicaciones: AGENTS.md y CLAUDE.md
 
@@ -198,15 +156,15 @@ mi-proyecto/
 └── tests/
 ```
 
-- **AGENTS.md:** formato abierto publicado en agosto de 2025; desde el 09/12/2025 lo administra la **Agentic AI Foundation (AAIF)** de la Linux Foundation. Lo leen Codex, Cursor, Gemini CLI, GitHub Copilot y más de 30 herramientas.
-- **CLAUDE.md:** equivalente de Claude Code. Desde la versión **2.1.277 (18/09/2026)**, Claude Code **lee AGENTS.md si no hay CLAUDE.md** (configurable en `/config` → *Project instructions*).
-- Para que ambas herramientas lean las mismas reglas: `CLAUDE.md` con una sola línea `@AGENTS.md`.
+**AGENTS.md** es un formato abierto publicado en agosto de 2025. Desde el 09/12/2025 lo administra la Agentic AI Foundation (AAIF), dependiente de la Linux Foundation, y lo leen Codex, Cursor, Gemini CLI, GitHub Copilot y más de 30 herramientas.
+
+**CLAUDE.md** es el archivo equivalente para Claude Code. A partir de la versión 2.1.277 (18/09/2026), Claude Code lee AGENTS.md cuando el proyecto no tiene CLAUDE.md; este comportamiento se configura en `/config` → *Project instructions*. Para que ambas herramientas lean las mismas reglas, basta con un `CLAUDE.md` que contenga la línea `@AGENTS.md`.
 
 > **P3 · Una corrección que se repite pasa al archivo de indicaciones.**
 
-### Un archivo de indicaciones conviene breve y escrito por el equipo
+### Extensión y autoría de los archivos de indicaciones
 
-Estudio de Gloaguen et al. (ETH Zürich / LogicStar, *Evaluating AGENTS.md*, arXiv 2602.11988v2): tasa de resolución promedio de cuatro agentes.
+Gloaguen et al. (ETH Zürich y LogicStar, *Evaluating AGENTS.md*, arXiv 2602.11988v2) midieron la tasa de resolución promedio de cuatro agentes en tres condiciones:
 
 | Condición | Tasa de resolución |
 |---|---|
@@ -214,22 +172,26 @@ Estudio de Gloaguen et al. (ETH Zürich / LogicStar, *Evaluating AGENTS.md*, arX
 | Archivo generado por un LLM | 57,8 % |
 | Archivo escrito por el equipo | 61,9 % |
 
-Además, un archivo generado por LLM aumentó **≈ 20 % el costo de procesamiento**.
+El archivo generado por un LLM, además, aumentó el costo de procesamiento en aproximadamente un 20 %.
 
-**Matiz de P3:** al archivo pasan **las reglas que el código no expresa**, no un resumen del repositorio. Un archivo generado automáticamente (`/init`) **se revisa y se recorta**.
+Este resultado precisa el alcance de P3: al archivo deben pasar las reglas que el código no expresa, y no un resumen del repositorio. Un archivo generado automáticamente (por ejemplo, con `/init`) debe revisarse y recortarse.
 
-### MCP: protocolo abierto para conectar agentes con herramientas y datos
+### MCP: conexión de agentes con herramientas y datos
 
-**MCP** (*Model Context Protocol*): el agente actúa como **cliente MCP** y se conecta a **servidores MCP** (repositorio, base de datos, tareas, navegador, documentación, archivos…).
+**MCP** (*Model Context Protocol*) es un protocolo abierto mediante el cual el agente, en el rol de cliente MCP, se conecta a servidores MCP que dan acceso a repositorios, bases de datos, gestores de tareas, navegadores, documentación o archivos.
 
-| Qué ofrece | Qué riesgo agrega |
+![El agente, como cliente MCP, se conecta mediante el protocolo MCP a seis servidores: repositorio, base de datos, gestor de tareas, navegador, documentación y archivos; cada servidor amplía lo que el agente puede leer y hacer](img/etapa3-mcp.svg)
+
+| Ventaja | Riesgo |
 |---|---|
-| Una integración por servicio, válida para cualquier agente compatible. | Cada servidor **amplía lo que el agente puede leer y hacer**. |
-| Especificación vigente **2026-07-28**: núcleo **sin estado**, cada solicitud lleva todo su contexto. | Se instalan **solo servidores de origen conocido**. |
+| Basta una integración por servicio, válida para cualquier agente compatible. | Cada servidor amplía lo que el agente puede leer y hacer. |
+| La especificación vigente, **2026-07-28**, define un núcleo sin estado: cada solicitud lleva todo su contexto. | Solo deben instalarse servidores de origen conocido. |
 
-Publicado por Anthropic el 25/11/2024; donado a la AAIF en diciembre de 2025.
+Anthropic publicó MCP el 25/11/2024 y lo donó a la AAIF en diciembre de 2025.
 
-### Skills: procedimientos que el agente carga solo cuando los necesita
+### Skills: procedimientos de carga progresiva
+
+Una **skill** es un procedimiento empaquetado que el agente carga solo cuando la tarea lo requiere.
 
 ```
 nueva-practica/
@@ -246,18 +208,22 @@ description: Arma el enunciado de una práctica con el formato de la cátedra.
 2. ...
 ```
 
-**Carga progresiva:** siempre está en contexto solo el **nombre y la descripción** (pocas líneas); el contenido completo se carga **cuando la tarea lo requiere**.
+El mecanismo se denomina carga progresiva: en el contexto permanecen siempre el nombre y la descripción de cada skill, que ocupan pocas líneas, y el contenido completo se incorpora cuando la tarea lo necesita.
+
+![La ventana de contexto contiene siempre el nombre y la descripción de cada skill de la carpeta .claude/skills/; el contenido completo de SKILL.md de una skill entra al contexto solo cuando la tarea lo requiere](img/etapa3-skills-carga-progresiva.svg)
 
 | Herramienta | Ubicación en el proyecto |
 |---|---|
 | Claude Code | `.claude/skills/<nombre>/SKILL.md` |
 | Codex | `.agents/skills/<nombre>/SKILL.md` |
 
-Anthropic presentó Agent Skills el 16/10/2025, lo publicó como estándar abierto el 18/12/2025 y lo **donó a la AAIF el 22/10/2026**.
+Anthropic presentó Agent Skills el 16/10/2025, lo publicó como estándar abierto el 18/12/2025 y lo donó a la AAIF el 22/10/2026.
 
-### Hooks: scripts que se ejecutan en cada evento
+### Hooks: scripts asociados a eventos
 
-Un **hook** ejecuta un script en un evento del ciclo del agente **sin depender de que el modelo lo recuerde**.
+Un **hook** ejecuta un script cuando ocurre un evento del ciclo del agente, con independencia de que el modelo recuerde hacerlo.
+
+![Línea de tiempo de una sesión con los eventos SessionStart, PreToolUse, uso de la herramienta, PostToolUse y Stop; cada evento ejecuta un hook, y PreToolUse puede bloquear la acción](img/etapa3-hooks.svg)
 
 | Evento | Momento | Uso típico |
 |---|---|---|
@@ -268,32 +234,25 @@ Un **hook** ejecuta un script en un evento del ciclo del agente **sin depender d
 
 > **P4 · Una regla crítica se implementa como hook, no como indicación.** Una indicación puede no cumplirse; un hook se ejecuta en cada evento.
 
-Ejemplos: [`ejemplos/claude/settings.json`](../ejemplos/claude/settings.json).
+El repositorio incluye ejemplos en [`ejemplos/claude/settings.json`](../ejemplos/claude/settings.json).
 
-### Subagentes: contexto propio y resultado acotado
+### Subagentes
 
-```
-            Orquestador
-     (divide, delega e integra)
-   ┌──────┬────────┬─────────┬──────┐
-Investigador Implementador Verificador Revisor
-```
+Un **subagente** trabaja con un contexto propio y devuelve un resultado acotado a un agente orquestador, que divide el trabajo, lo delega e integra los resultados.
 
-| Conviene cuando | No conviene cuando |
+![Un orquestador delega tareas a cuatro subagentes con contexto propio (investigador, implementador, verificador y revisor), y cada uno le devuelve un resultado acotado](img/etapa3-subagentes.svg)
+
+| Casos en que conviene | Casos en que no conviene |
 |---|---|
-| Hay que leer mucho para extraer poco. | La tarea es chica o muy acoplada: **cada subagente empieza de cero**. |
-| Las tareas son independientes. | |
-| Se necesita **revisión sin sesgo de autor**. | |
+| Cuando hay que leer mucho material para extraer poca información. | Cuando la tarea es pequeña o está muy acoplada, porque cada subagente empieza sin contexto previo. |
+| Cuando las tareas son independientes. | |
+| Cuando se necesita una revisión libre del sesgo de autor. | |
 
 > **P5 · El código lo revisa alguien que no lo escribió.**
 
 ### Memoria del proyecto
 
-- **Sin memoria:** cada sesión hay que volver a explicar todo.
-- **Archivos versionados** (p. ej. `docs/decisiones.md`): escritos y revisados por el equipo.
-- **Memorias automáticas:** notas que toma cada herramienta. **Se revisan:** una memoria vieja induce errores.
-
-La memoria versionada **se revisa en los pull requests como el código**.
+Sin un mecanismo de memoria, cada sesión obliga a explicar nuevamente todo el proyecto. Existen dos formas de conservar información entre sesiones. Los archivos versionados (por ejemplo, `docs/decisiones.md`) son escritos y revisados por el equipo, y se revisan en los pull requests del mismo modo que el código. Las memorias automáticas son notas que toma cada herramienta; requieren revisión periódica, porque una memoria desactualizada induce errores.
 
 ### Permisos y sandbox
 
@@ -302,34 +261,23 @@ La memoria versionada **se revisa en los pull requests como el código**.
 | Solo lectura | Explorar y planificar | modo plan | `--sandbox read-only` |
 | Edición del proyecto | Editar y ejecutar en el repo | `acceptEdits` | `--sandbox workspace-write` |
 | Clasificador por acción | Un modelo revisa cada acción | modo automático | — |
-| Sin restricciones | **Solo en un entorno aislado** | `bypass` | `--yolo` |
+| Sin restricciones | Solo en un entorno aislado | `bypass` | `--yolo` |
 
 > **P6 · Se concede el menor permiso necesario.**
 
-El modo automático es el inicial en Claude Code desde la 2.1.283. **No aplica P6 por sí solo:** para explorar conviene el modo plan, y tampoco reemplaza la lectura de cada cambio.
+El modo automático es el modo inicial de Claude Code desde la versión 2.1.283, pero no satisface P6 por sí solo: para explorar conviene el modo plan, y en ningún caso reemplaza la lectura de cada cambio. La versión 2.1.314 incorporó la opción `permissions.blockWritesOutsideWorkingDirectories`, que hace que las herramientas de escritura rechacen rutas fuera de los directorios de trabajo en cualquier modo de permiso.
 
-> **Actualización (nov 2026):** Claude Code 2.1.314 agregó `permissions.blockWritesOutsideWorkingDirectories`, que hace que las herramientas de escritura rechacen rutas fuera de los directorios de trabajo **en cualquier modo de permiso**.
+### El agente como modelo más harness
 
-### Agente = Modelo + Harness
+![Tres capas anidadas: en el centro, el modelo; alrededor, el harness de la herramienta (bucle del agente e indicaciones del sistema); por fuera, el harness del equipo (AGENTS.md, skills, MCP, hooks, subagentes, memoria y permisos)](img/etapa3-harness.svg)
 
-```
-┌─────────────── Harness del equipo ────────────────┐
-│ AGENTS.md · skills · MCP · hooks                   │
-│ subagentes · memoria · permisos                    │
-│  ┌──────── Harness de la herramienta ─────────┐   │
-│  │ bucle · indicaciones del sistema           │   │
-│  │            ┌────────┐                      │   │
-│  │            │ Modelo │                      │   │
-│  │            └────────┘                      │   │
-│  └────────────────────────────────────────────┘   │
-└────────────────────────────────────────────────────┘
-```
+Se llama **harness** a todo lo que rodea al modelo dentro de un agente. El harness determina qué información ve el modelo, qué acciones puede realizar y qué resultados se verifican. Por eso, dos agentes que usan el mismo modelo pueden tener rendimientos distintos.
 
-**Harness:** todo lo que rodea al modelo en un agente. Decide **qué ve, qué puede hacer y qué se verifica**. Con el mismo modelo, dos agentes rinden distinto según su harness.
+### Herramientas de programación disponibles
 
-### Herramientas de programación: mismos estándares, distinto lugar de trabajo
+Las herramientas principales adoptan los mismos estándares y se diferencian en el entorno donde trabajan:
 
-| Herramienta | Dónde trabaja | Lee AGENTS.md | Adopta Agent Skills |
+| Herramienta | Entorno de trabajo | Lee AGENTS.md | Adopta Agent Skills |
 |---|---|---|---|
 | Claude Code | Terminal, IDE, escritorio y web | Sí, si no hay CLAUDE.md | Sí |
 | Codex | CLI, IDE, escritorio y nube | Sí | Sí |
@@ -337,50 +285,52 @@ El modo automático es el inicial en Claude Code desde la 2.1.283. **No aplica P
 | GitHub Copilot | Editor y GitHub | Sí | Sí |
 | Cursor | Editor | Sí | Sí |
 
-Otras herramientas activas en nov 2026: **Google Antigravity** (IDE "agent-first" de Google), OpenCode, Devin, Kiro, Grok Build.
-
----
+En noviembre de 2026 también estaban activas Google Antigravity (un IDE de Google diseñado en torno al agente, al que su fabricante denomina "agent-first"), OpenCode, Devin, Kiro y Grok Build.
 
 ## Etapa 4 · Cómo se organiza el trabajo
 
-**Se definen:** flujo base · TDD · vibe coding · SDD · integración continua
+Conceptos definidos en esta etapa: flujo base, TDD, vibe coding, SDD e integración continua.
 
 ### Flujo base
 
-```
-Explorar → Planificar → Implementar → Verificar → Confirmar
-(leer y     (pedir un     (cambios      (tests,       (commit
- explicar    plan y        chicos)       ejecución     chico)
- sin modif.) revisarlo)                  y diff)
-        ↑_____________ si falla o se desvía, se vuelve al plan
-```
+![Flujo base en cinco pasos: explorar, planificar, implementar, verificar y confirmar; si la verificación falla o el trabajo se desvía, se vuelve al plan](img/etapa4-flujo-base.svg)
 
-- **Diff:** diferencias entre la versión anterior y la nueva del código.
+Un **diff** muestra las diferencias entre la versión anterior y la nueva del código.
 
 > **P7 · Se lee cada diff antes de confirmar.**
 
-### TDD: los tests definen cuándo una tarea está terminada
+### Desarrollo guiado por tests (TDD)
 
-| Fase | Qué pasa | Rol |
+En TDD, los tests definen cuándo una tarea está terminada. El ciclo tiene tres fases, y en cada una la persona y el agente cumplen roles distintos:
+
+![Ciclo de TDD en tres fases: rojo, verde y refactor, con el rol de la persona, del agente y de los tests en cada fase](img/etapa4-ciclo-tdd.svg)
+
+| Fase | Contenido | Distribución de roles |
 |---|---|---|
-| **Rojo** | Un test que falla | La persona define el caso; el agente puede proponer otros. |
-| **Verde** | Código mínimo que lo pasa | El agente implementa; la persona lee el diff. |
-| **Refactor** | Mejorar sin romper | El agente propone; los tests confirman. |
+| Rojo | Se escribe un test que falla. | La persona define el caso; el agente puede proponer otros. |
+| Verde | Se escribe el código mínimo que lo hace pasar. | El agente implementa; la persona lee el diff. |
+| Refactor | Se mejora el código sin alterar su comportamiento. | El agente propone; los tests confirman. |
 
 > **P8 · Los tests se escriben antes de la implementación.**
 
-### El nivel de especificación acompaña el costo de equivocarse
+### Nivel de especificación y costo del error
+
+El nivel de especificación debe acompañar el costo de equivocarse:
 
 | | Vibe coding | Ingeniería asistida | SDD |
 |---|---|---|---|
-| Qué es | Se acepta el código **sin leerlo** en detalle. | Flujo base y TDD; se lee cada diff. | Especificación, plan y tareas **antes del código**. |
-| Cuándo | Solo prototipos descartables, en rama aparte. Si se mantiene, vuelven P7 y P8. | Trabajo cotidiano, prácticas de la materia. | Riesgo alto: cambios grandes, duraderos o en equipo. |
+| Definición | Se acepta el código generado sin leerlo en detalle. | Se aplican el flujo base y TDD, y se lee cada diff. | Se redactan especificación, plan y tareas antes de escribir código. |
+| Ámbito de uso | Solo prototipos descartables, en una rama aparte. Si el prototipo se conserva, vuelven a regir P7 y P8. | Trabajo cotidiano y prácticas de la materia. | Situaciones de riesgo alto: cambios grandes, duraderos o realizados en equipo. |
 
-→ más especificación, revisión y verificación a medida que sube el riesgo.
+![Vibe coding, ingeniería asistida y SDD ordenados según el riesgo, de bajo a alto; a mayor riesgo, más especificación, revisión y verificación](img/etapa4-nivel-de-especificacion.svg)
+
+A medida que aumenta el riesgo, se requiere más especificación, más revisión y más verificación.
 
 > **P9 · Se especifica en proporción al riesgo.**
 
-### SDD (*Spec-Driven Development*)
+### Desarrollo guiado por especificación (SDD)
+
+El SDD (*Spec-Driven Development*) organiza el trabajo en cinco fases, cada una con su documento o artefacto:
 
 | # | Fase | Documento | Contenido |
 |---|---|---|---|
@@ -390,85 +340,78 @@ Explorar → Planificar → Implementar → Verificar → Confirmar
 | 4 | Implementar | código | Una tarea por vez |
 | 5 | Verificar | tests | Contra la especificación |
 
-**Aprobación humana entre fases.** GitHub Spec Kit: publicado el 02/09/2025; versión 1.0.0 el 21/08/2026. En mayo de 2026 se propuso en su repositorio, a prueba, aplicar SDD **solo cuando el alcance o el riesgo lo justifican**.
+![Cinco fases de SDD con aprobación humana entre cada una: especificar (spec.md), planificar (plan.md), dividir (tasks.md), implementar (código) y verificar (tests)](img/etapa4-sdd.svg)
 
-### La automatización cubre lo verificable; el criterio queda en las personas
+Entre cada fase y la siguiente se requiere aprobación humana. GitHub publicó Spec Kit el 02/09/2025, y su versión 1.0.0 apareció el 21/08/2026. En mayo de 2026 se propuso en el repositorio de Spec Kit, con carácter experimental, aplicar SDD solo cuando el alcance o el riesgo lo justifican.
 
-```
-Commit → Hook local → Integración continua → Revisión de agente → Revisión humana → Integración
-(persona   (formato     (build, tests,         (comentarios          (criterio y        (rama
- o agente)  y linter)    análisis)              en el cambio)         decisión)          principal)
-└──────────────── Automático ────────────────┘                     └── Persona ──┘
-```
+### Automatización y revisión humana en la integración
 
-| Se automatiza | Se revisa |
-|---|---|
-| Lo que se verifica con un comando: formato, compilación, tests, análisis estático. | Lo que requiere criterio: diseño, alcance, seguridad, decisión de integrar. |
+![Seis etapas desde el commit hasta la integración: commit, hook local, integración continua, revisión de agente, revisión humana e integración; las tres primeras son automáticas y la revisión humana queda a cargo de una persona](img/etapa4-integracion.svg)
 
-### El flujo conveniente depende del objetivo
+Se automatiza todo lo que puede verificarse con un comando: formato, compilación, tests y análisis estático. Queda en manos de las personas lo que requiere criterio, como el diseño, el alcance, la seguridad y la decisión de integrar el cambio.
+
+### Flujo recomendado según el objetivo
 
 | Objetivo | Flujo |
 |---|---|
-| Programar una funcionalidad | Riesgo alto: SDD. Riesgo bajo: flujo base con TDD. |
-| Depurar | Test que reproduce el error → hipótesis → corrección mínima. |
-| Estudiar un tema | Modo de estudio o cuaderno con las fuentes de la materia. |
-| Preparar un examen | Resolver **sin IA**; después comparar y pedir preguntas. |
-| Revisar código | Subagente revisor y después revisión humana. |
-
----
+| Programar una funcionalidad | Con riesgo alto, SDD; con riesgo bajo, flujo base con TDD. |
+| Depurar | Escribir un test que reproduzca el error, formular una hipótesis y aplicar la corrección mínima. |
+| Estudiar un tema | Usar un modo de estudio o un cuaderno con las fuentes de la materia. |
+| Preparar un examen | Resolver sin IA; luego comparar resultados y pedir preguntas de práctica. |
+| Revisar código | Usar un subagente revisor y luego realizar una revisión humana. |
 
 ## Etapa 5 · Calidad y responsabilidad
 
-**Se definen:** deuda técnica · sobreingeniería
+Conceptos definidos en esta etapa: deuda técnica y sobreingeniería.
 
-### La deuda técnica se controla desde cada diff
+### Control de la deuda técnica
 
-**Deuda técnica:** costo futuro de los atajos y de las decisiones que dificultan modificar el código. El costo principal está en **mantener**.
+La **deuda técnica** es el costo futuro de los atajos y de las decisiones que dificultan modificar el código; su costo principal se paga durante el mantenimiento.
 
-Un agente con contexto limitado **tiende a crear funciones nuevas en lugar de reutilizar las existentes**. Cómo se previene:
+Un agente con contexto limitado tiende a crear funciones nuevas en lugar de reutilizar las existentes. Para prevenirlo, conviene pedirle explícitamente que busque y reutilice el código del proyecto, revisar cada diff en busca de duplicación, reservar tareas específicas de refactorización y medir la deuda con análisis estático en la integración continua.
 
-- Pedir que se busque y reutilice código existente.
-- Revisar cada diff buscando duplicación.
-- Reservar tareas explícitas de refactor.
-- Medir con análisis estático en la integración continua.
+### Criterios previos a escribir código nuevo
 
-### Escalera antes de escribir código nuevo
+Antes de escribir código nuevo se recorren, en orden, las siguientes preguntas:
 
-1. ¿Hace falta? (**YAGNI**)
+1. ¿Es necesario? (principio **YAGNI**)
 2. ¿Ya existe en el proyecto?
 3. ¿Lo resuelve la biblioteca estándar?
-4. ¿Lo resuelve una dependencia instalada?
+4. ¿Lo resuelve una dependencia ya instalada?
 5. ¿Alcanza con una línea?
-6. Recién entonces, el código mínimo.
+6. Solo si ninguna de las anteriores lo resuelve, se escribe el código mínimo.
 
-- **Sobreingeniería:** complejidad que la tarea no requiere.
-- Se detiene en el **primer escalón** que resuelve el requisito.
-- **Nunca** se quitan validaciones, manejo de errores ni seguridad.
-- **Un patrón se justifica por un problema concreto presente.**
+![Escalera de seis escalones descendentes, desde ¿hace falta? (YAGNI) hasta recién entonces, el código mínimo; se detiene en el primer escalón que resuelve el requisito](img/etapa5-escalera.svg)
 
-### La responsabilidad sobre el código es de quien lo integra
+El recorrido se detiene en el primer escalón que satisface el requisito. Su propósito es evitar la **sobreingeniería**, es decir, la complejidad que la tarea no requiere. La simplificación nunca justifica quitar validaciones, manejo de errores ni medidas de seguridad, y un patrón de diseño solo se justifica ante un problema concreto y presente.
+
+### Responsabilidad sobre el código integrado
+
+La responsabilidad sobre el código recae en quien lo integra:
 
 | Área | Regla |
 |---|---|
-| Datos y secretos | Datos personales y código de terceros solo en aplicaciones autorizadas (en Argentina, Ley 25.326). |
-| Permisos del agente | Menor permiso necesario y entornos aislados (P6). |
-| Transparencia | Declarar el uso de IA en la cátedra, la empresa o el proyecto. |
-| Autoría y calidad | El código generado se revisa y **se defiende como propio**. |
+| Datos y secretos | Los datos personales y el código de terceros solo se procesan en aplicaciones autorizadas (en Argentina rige la Ley 25.326). |
+| Permisos del agente | Se otorga el menor permiso necesario y se usan entornos aislados (P6). |
+| Transparencia | Se declara el uso de IA ante la cátedra, la empresa o el proyecto. |
+| Autoría y calidad | El código generado se revisa y se defiende como propio. |
 
 > **P10 · Ningún dato sensible entra en una aplicación no autorizada.** Las credenciales no entran en ningún prompt.
 
-### En la cursada la IA se usa como tutor
+### Uso de la IA como tutor durante la cursada
 
 | Uso recomendado | Uso a evitar |
 |---|---|
-| Pedir que explique un análisis o proponga un caso de prueba. | Entregar la respuesta de la IA como propia. |
-| Resolver primero y comparar después. | Delegar el razonamiento que la práctica ejercita. |
-
----
+| Pedir que explique un análisis o que proponga un caso de prueba. | Presentar la respuesta de la IA como propia. |
+| Resolver primero de forma autónoma y comparar después. | Delegar el razonamiento que la práctica busca ejercitar. |
 
 ## Etapa 6 · Cuándo apareció cada concepto
 
-### Conceptos de base (2017–2024)
+![Línea de tiempo de 2017 a 2026: siete conceptos de base entre 2017 y 2024 y dieciocho conceptos nuevos entre 2025 y 2026, con los agregados después de la clase marcados aparte](img/etapa6-linea-de-tiempo.svg)
+
+Las tablas siguientes detallan la fecha y la fuente de cada concepto de la línea de tiempo.
+
+### Conceptos de base (2017-2024)
 
 | Fecha | Concepto | Fuente |
 |---|---|---|
@@ -480,7 +423,9 @@ Un agente con contexto limitado **tiende a crear funciones nuevas en lugar de re
 | 13/06/2023 | Uso de herramientas | OpenAI, *Function calling* |
 | 25/11/2024 | MCP | Anthropic, *Introducing MCP* |
 
-### Un concepto nuevo cada pocos meses (2025–2026)
+### Conceptos de 2025 y 2026
+
+Durante 2025 y 2026 apareció un concepto nuevo cada pocos meses:
 
 | Fecha | Concepto | Fuente |
 |---|---|---|
@@ -501,58 +446,49 @@ Un agente con contexto limitado **tiende a crear funciones nuevas en lugar de re
 | 01/10/2026 | Mods: extensiones del harness | Changelog Claude Code 2.1.287 |
 | 22/10/2026 | Agent Skills pasa a la AAIF | Anthropic; AAIF |
 | 28/10/2026 | Enrutamiento de modelos por paso (Copilot Fusion) | GitHub Universe |
-| 10–12/11/2026 | Orquestación multimodelo y equipos de agentes en paralelo (Antigravity Orchestrator, `/swarm`) | Google |
+| 10 a 12/11/2026 | Orquestación multimodelo y equipos de agentes en paralelo (Antigravity Orchestrator, `/swarm`) | Google |
 
-*Agregadas después de la clase: trifecta letal, Antigravity, Claude Code lee AGENTS.md, Agent Skills en la AAIF, Copilot Fusion y Antigravity Orchestrator.*
+Las filas correspondientes a la trifecta letal, Antigravity, la lectura de AGENTS.md por Claude Code, el traspaso de Agent Skills a la AAIF, Copilot Fusion y Antigravity Orchestrator se agregaron después de la clase.
 
-### Este campo se actualiza como un framework
+### Ritmo de actualización de las herramientas
 
-Entre el 5 y el 16 de octubre de 2026 se publicaron las versiones 2.1.290 → 2.1.302 de Claude Code; entre el 22/10 y el 03/11, las 2.1.308 → 2.1.318 (582 entradas de changelog). Codex CLI publica en promedio una versión cada ~4 días.
+Las herramientas de programación con agentes publican versiones con una frecuencia comparable a la de un framework de desarrollo. Entre el 5 y el 16 de octubre de 2026 se publicaron las versiones 2.1.290 a 2.1.302 de Claude Code, y entre el 22/10 y el 03/11, las versiones 2.1.308 a 2.1.318, con un total de 582 entradas de changelog. Codex CLI publica, en promedio, una versión cada cuatro días aproximadamente.
 
-**Cómo mantenerse al día:**
-
-- Changelogs oficiales de cada herramienta.
-- Especificaciones: MCP, AGENTS.md, Agent Skills.
-- Fecha de cada fuente: se prioriza la versión vigente.
-- **Conceptos antes que comandos:** son transferibles.
-
----
+Para mantenerse actualizado conviene consultar los changelogs oficiales de cada herramienta y las especificaciones de MCP, AGENTS.md y Agent Skills, verificar la fecha de cada fuente para priorizar la versión vigente y estudiar los conceptos antes que los comandos, ya que los conceptos son transferibles entre herramientas.
 
 ## Etapa 7 · Dos herramientas, una misma tarea
 
-**Tarea:** en el repositorio de la Práctica 2, agregar a `Playlist` un orden por duración mediante **Strategy** (`OrdenPorDuracion`), con tests xUnit escritos primero.
+La tarea consiste en agregar a la clase `Playlist`, en el repositorio de la Práctica 2, un orden por duración implementado con el patrón Strategy (`OrdenPorDuracion`), escribiendo primero los tests xUnit.
 
-**Requisitos:** repositorio git · SDK de .NET · rama nueva.
-
-**Criterio de terminado:** tests en verde · diff leído (P7) · revisión sin sesgo de autor (P5) · commit chico.
+Para realizarla se necesitan un repositorio git, el SDK de .NET y una rama nueva. La tarea se considera terminada cuando los tests están en verde, el diff fue leído (P7), el código pasó por una revisión libre del sesgo de autor (P5) y el cambio quedó registrado en un commit pequeño.
 
 ### Con Claude Code
 
-| Paso | Comando o acción | Qué produce | Cómo se verifica |
+| Paso | Comando o acción | Resultado | Verificación |
 |---|---|---|---|
-| 1 | `claude` → `/init` | Borrador de CLAUDE.md | Leerlo y recortar a reglas que el código no dice |
-| 2 | `Shift+Tab` hasta modo plan (o `claude --permission-mode plan`) | Explicación del código actual, sin ediciones | Contrastar con `Playlist.cs` |
+| 1 | `claude` → `/init` | Borrador de CLAUDE.md | Leerlo y recortarlo a las reglas que el código no expresa |
+| 2 | `Shift+Tab` hasta modo plan (o `claude --permission-mode plan`) | Explicación del código actual, sin ediciones | Contrastarla con `Playlist.cs` |
 | 3 | «Plan para OrdenPorDuracion como Strategy, tests primero» | Plan con archivos y pasos | Aprobarlo o corregirlo antes de editar |
 | 4 | «Escribir los tests xUnit sin implementar» | `PlaylistTests` con casos nuevos | `dotnet test`: en rojo |
 | 5 | «Implementar lo mínimo para que pasen» | Clase `OrdenPorDuracion` y su uso en `Playlist` | `dotnet test` en verde y lectura del diff (P7) |
 | 6 | Hook `PostToolUse` en `.claude/settings.json` | `dotnet format` y tests tras cada edición | Salida del hook en la sesión |
-| 7 | `/code-review` o subagente revisor | Lista de hallazgos | La persona decide cada uno (P5) |
-| 8 | `git commit -m "Orden por duración"` | Commit chico en la rama | `git log -1` |
+| 7 | `/code-review` o subagente revisor | Lista de hallazgos | La persona decide sobre cada uno (P5) |
+| 8 | `git commit -m "Orden por duración"` | Commit pequeño en la rama | `git log -1` |
 
 ### Con Codex
 
-| Paso | Comando o acción | Qué produce | Cómo se verifica |
+| Paso | Comando o acción | Resultado | Verificación |
 |---|---|---|---|
-| 1 | `codex` → `/init` | Borrador de AGENTS.md | Leerlo y recortar a reglas que el código no dice |
-| 2 | `codex --sandbox read-only` «Explicar cómo se ordena Playlist» | Explicación del código actual, sin ediciones | Contrastar con `Playlist.cs` |
+| 1 | `codex` → `/init` | Borrador de AGENTS.md | Leerlo y recortarlo a las reglas que el código no expresa |
+| 2 | `codex --sandbox read-only` «Explicar cómo se ordena Playlist» | Explicación del código actual, sin ediciones | Contrastarla con `Playlist.cs` |
 | 3 | `/plan` «OrdenPorDuracion como Strategy, tests primero» | Plan con archivos y pasos | Aprobarlo o corregirlo antes de editar |
 | 4 | «Escribir los tests xUnit sin implementar» | `PlaylistTests` con casos nuevos | `dotnet test`: en rojo |
 | 5 | `codex -s workspace-write -a on-request` «Implementar lo mínimo» | Clase `OrdenPorDuracion` y su uso en `Playlist` | `dotnet test` en verde y lectura del diff (P7) |
-| 6 | Hook `PostToolUse` en `.codex/hooks.json` | Formato y tests tras cada edición | Aprobar el hook con `/hooks`; ver su salida |
-| 7 | `codex review --uncommitted` | Lista de hallazgos | La persona decide cada uno (P5) |
-| 8 | `git commit -m "Orden por duración"` | Commit chico en la rama | `git log -1` |
+| 6 | Hook `PostToolUse` en `.codex/hooks.json` | Formato y tests tras cada edición | Aprobar el hook con `/hooks` y revisar su salida |
+| 7 | `codex review --uncommitted` | Lista de hallazgos | La persona decide sobre cada uno (P5) |
+| 8 | `git commit -m "Orden por duración"` | Commit pequeño en la rama | `git log -1` |
 
-### Equivalencias
+### Equivalencias entre ambas herramientas
 
 | Concepto | Claude Code | Codex |
 |---|---|---|
@@ -563,11 +499,9 @@ Entre el 5 y el 16 de octubre de 2026 se publicaron las versiones 2.1.290 → 2.
 | Subagentes | `.claude/agents/*.md` | `.codex/agents/*.toml` |
 | Revisión | `/code-review` | `codex review --uncommitted` |
 
----
-
 ## Etapa 8 · Caso integrador: agenda de consultas de la cátedra
 
-Una aplicación web sencilla, **de la especificación al mantenimiento**.
+El caso integrador recorre el desarrollo de una aplicación web sencilla, desde la especificación hasta el mantenimiento.
 
 ### Alcance
 
@@ -577,30 +511,33 @@ Una aplicación web sencilla, **de la especificación al mantenimiento**.
 | Estudiante | Reservar franja · Cancelar reserva |
 | Sistema | Rechazar si no hay cupo |
 
-- **Versión 1:** franjas, reservas, cancelación y control de cupo.
-- **Queda afuera:** avisos por correo y lista de espera (se agregan después).
+La versión 1 incluye franjas, reservas, cancelación y control de cupo. Los avisos por correo y la lista de espera quedan fuera de esta versión y se incorporan más adelante.
 
-### La especificación fija qué se construye antes de decidir cómo
+### Especificación, plan y tareas
 
-| `spec.md` — qué y por qué | `plan.md` — cómo | `tasks.md` — pasos verificables |
+La especificación fija qué se construye antes de decidir cómo construirlo:
+
+| `spec.md`: qué y por qué | `plan.md`: cómo | `tasks.md`: pasos verificables |
 |---|---|---|
-| **HU-02** Como estudiante, reservo una franja con cupo disponible.<br>**CA:** si el cupo está completo, la reserva se rechaza. | Capas: Dominio, Aplicacion, Web.<br>Stack: ver abajo.<br>**Decisión:** el cupo se valida en el dominio. | T-01 Franja con cupo<br>T-02 Reservar valida el cupo<br>T-03 Cancelar libera el cupo<br>T-04 Vista de franjas |
+| HU-02: Como estudiante, reservo una franja con cupo disponible.<br>CA: si el cupo está completo, la reserva se rechaza. | Capas: Dominio, Aplicacion, Web.<br>Stack: ver abajo.<br>Decisión: el cupo se valida en el dominio. | T-01 Franja con cupo<br>T-02 Reservar valida el cupo<br>T-03 Cancelar libera el cupo<br>T-04 Vista de franjas |
 
-La persona **aprueba los tres documentos** antes de que el agente escriba código (P9).
+La persona aprueba los tres documentos antes de que el agente escriba código (P9).
 
-### El stack se elige por lo que el equipo puede mantener
+### Elección del stack
+
+El stack se elige según lo que el equipo está en condiciones de mantener:
 
 | Criterio | Decisión | Motivo |
 |---|---|---|
 | Lenguaje que el equipo revisa | C# | Es el lenguaje de la materia |
-| Aplicación web sencilla, sin SPA | ASP.NET Core con Razor Pages | Vistas del servidor, poca infraestructura |
-| Persistencia sin servidor | SQLite | Un archivo, sin administración |
+| Aplicación web sencilla, sin SPA | ASP.NET Core con Razor Pages | Vistas generadas en el servidor y poca infraestructura |
+| Persistencia sin servidor | SQLite | Un único archivo, sin administración |
 | Pruebas | xUnit | Ya se usa en las prácticas |
 | Registro de la decisión | `plan.md`, sección Decisiones | La próxima sesión la encuentra |
 
-### AGENTS.md del caso: solo lo que el código no dice
+### Archivo AGENTS.md del caso
 
-Ver [`ejemplos/agenda-consultas/AGENTS.md`](../ejemplos/agenda-consultas/AGENTS.md) y [`CLAUDE.md`](../ejemplos/agenda-consultas/CLAUDE.md) (una sola línea: `@AGENTS.md`). Sin resumen del repositorio: lo que el código ya dice no se repite (matiz de P3).
+El archivo [`ejemplos/agenda-consultas/AGENTS.md`](../ejemplos/agenda-consultas/AGENTS.md) contiene solo las reglas que el código no expresa, y [`CLAUDE.md`](../ejemplos/agenda-consultas/CLAUDE.md) consta de una única línea: `@AGENTS.md`. El archivo no resume el repositorio, porque repetir lo que el código ya dice contradice el alcance de P3.
 
 ### Estructura del repositorio
 
@@ -614,7 +551,9 @@ agenda-consultas/
 └── .github/workflows/          ← integración continua
 ```
 
-### Cada tarea de tasks.md se implementa con un ciclo de TDD
+### Implementación de cada tarea con TDD
+
+Cada tarea de `tasks.md` se implementa con un ciclo de TDD. El siguiente test expresa el criterio de aceptación de `spec.md` según el cual una reserva se rechaza si el cupo está completo:
 
 ```csharp
 // tests/Agenda.Tests/FranjaTests.cs
@@ -628,9 +567,11 @@ public void Reservar_SinCupo_Rechaza()
 }
 ```
 
-Criterio de `spec.md`: si el cupo está completo, la reserva se rechaza. Ciclo: **Rojo** (el test falla) → **Verde** (mínimo en `Franja`) → **Diff leído** (P7) → **Refactor** (tests en verde).
+El ciclo comienza en rojo, con el test fallando; pasa a verde con el código mínimo en `Franja`; continúa con la lectura del diff (P7); y termina con una refactorización que mantiene los tests en verde.
 
-### Hooks verifican cada edición; la integración continua, cada push
+### Verificación local y en la integración continua
+
+Los hooks verifican cada edición, y la integración continua verifica cada push:
 
 ```
 Edición del agente → Hook PostToolUse → Commit y push → Integración continua → Revisor y persona
@@ -641,9 +582,11 @@ Edición del agente → Hook PostToolUse → Commit y push → Integración cont
 | `PostToolUse` | `dotnet format` · `dotnet test --filter Rapidos` | `on: [push, pull_request]` |
 | `PreToolUse` | bloquear `Migrations/*` | `dotnet build` · `dotnet test` · análisis estático sin advertencias nuevas |
 
-La regla «no modificar migraciones aplicadas» sigue en AGENTS.md **como explicación**; el hook **la hace cumplir**. Ejemplos: [`ejemplos/agenda-consultas/`](../ejemplos/agenda-consultas/).
+La regla que prohíbe modificar migraciones ya aplicadas figura en AGENTS.md como explicación, y el hook se encarga de hacerla cumplir. Los archivos de ejemplo están en [`ejemplos/agenda-consultas/`](../ejemplos/agenda-consultas/).
 
-### MCP y skills solo cuando un problema concreto los justifica
+### Incorporación de MCP y skills
+
+MCP y las skills se incorporan solo cuando un problema concreto lo justifica:
 
 | Necesidad | Alternativa existente | Decisión |
 |---|---|---|
@@ -652,13 +595,15 @@ La regla «no modificar migraciones aplicadas» sigue en AGENTS.md **como explic
 | Gestionar issues | `gh` desde la terminal | MCP de GitHub solo si el equipo lo necesita |
 | Documentación de .NET | Documentación oficial | Sin MCP |
 
-Cada incorporación al harness se registra en `docs/decisiones.md` con su motivo.
+Cada incorporación al harness se registra, con su motivo, en `docs/decisiones.md`.
 
 ### Subagente revisor
 
-Ver [`revisor.md`](../ejemplos/agenda-consultas/.claude/agents/revisor.md) (Claude Code) y [`revisor.toml`](../ejemplos/agenda-consultas/.codex/agents/revisor.toml) (Codex). El revisor **no escribió el código**; la persona **decide cada hallazgo** (P5).
+El revisor está definido en [`revisor.md`](../ejemplos/agenda-consultas/.claude/agents/revisor.md) para Claude Code y en [`revisor.toml`](../ejemplos/agenda-consultas/.codex/agents/revisor.toml) para Codex. El revisor no escribió el código que evalúa, y la persona decide sobre cada hallazgo (P5).
 
-### La memoria del proyecto registra cada decisión con su motivo
+### Registro de decisiones
+
+La memoria del proyecto registra cada decisión junto con su motivo:
 
 ```markdown
 ## D-003 · 2026-11-02
@@ -667,33 +612,30 @@ Motivo: la regla se cumple también fuera de la vista web.
 Descartada: validar solo en la vista.
 ```
 
-- Corrección repetida → pasa a `AGENTS.md` (P3).
-- Decisión de diseño → pasa a `decisiones.md`.
-- Sesión nueva → lee ambos archivos.
+Una corrección que se repite pasa a `AGENTS.md` (P3), y una decisión de diseño pasa a `decisiones.md`. Toda sesión nueva comienza leyendo ambos archivos.
 
 ### Deuda técnica y sobreingeniería en cada revisión
 
-**Lista de verificación del revisor:**
+En cada revisión, el revisor verifica que se haya controlado la duplicación en el diff, que ninguna abstracción carezca de un segundo uso y que el análisis estático no reporte advertencias nuevas. Además, cada iteración incluye una tarea de refactorización.
 
-- Duplicación revisada en cada diff.
-- Ninguna abstracción sin un segundo uso.
-- Sin advertencias nuevas de análisis estático.
-- Una tarea de refactor por iteración.
+Por ejemplo, si el agente propone una interfaz `IRepositorioFranjas` con una sola implementación, la interfaz se posterga hasta que exista una segunda implementación, conforme al primer escalón (YAGNI).
 
-**Ejemplo:** el agente propone una interfaz `IRepositorioFranjas` con una sola implementación → se **posterga** hasta que exista una segunda implementación (escalón 1, YAGNI).
+### Incorporación de una funcionalidad nueva
 
-### Una funcionalidad nueva meses después empieza por la especificación
+Una funcionalidad que se agrega meses después también empieza por la especificación:
 
-1. Sesión nueva: lee `decisiones.md` y `AGENTS.md`.
-2. `spec.md`: **HU-07** lista de espera con criterios.
-3. `plan.md` y `tasks.md`: actualizados y aprobados.
-4. TDD por tarea: los tests viejos siguen en verde.
-5. Revisor e integración continua: sin advertencias nuevas.
-6. `decisiones.md`: registra la nueva decisión.
+1. Una sesión nueva lee `decisiones.md` y `AGENTS.md`.
+2. Se agrega a `spec.md` la historia HU-07, lista de espera, con sus criterios de aceptación.
+3. Se actualizan y aprueban `plan.md` y `tasks.md`.
+4. Cada tarea se implementa con TDD, y los tests existentes deben seguir en verde.
+5. El revisor y la integración continua no deben reportar advertencias nuevas.
+6. Se registra la nueva decisión en `decisiones.md`.
 
-Los tests existentes protegen lo construido: si la lista de espera rompe la regla del cupo, **un test falla antes de integrar**.
+Los tests existentes protegen lo ya construido: si la lista de espera rompiera la regla del cupo, un test fallaría antes de la integración.
 
 ### El ciclo completo
+
+Cada cambio recorre el ciclo completo:
 
 ```
 Especificación → Plan → Tareas → TDD → Hooks → Revisor
@@ -701,259 +643,243 @@ Especificación → Plan → Tareas → TDD → Hooks → Revisor
    Memoria ← Integración ← Revisión humana ← Integración continua
 ```
 
-Cada cambio recorre el ciclo completo.
-
----
-
-## Las diez prácticas (P1–P10)
+## Las diez prácticas (P1-P10)
 
 | | Práctica |
 |---|---|
-| **P1** | Toda salida se verifica. |
-| **P2** | Sesión nueva con resumen si la conversación se degrada. |
-| **P3** | Corrección repetida al archivo de indicaciones (solo lo que el código no dice). |
-| **P4** | Regla crítica como hook. |
-| **P5** | Revisa quien no escribió el código. |
-| **P6** | Menor permiso necesario. |
-| **P7** | Se lee cada diff (vibe coding solo en prototipos descartables). |
-| **P8** | Tests antes de la implementación (salvo prototipo descartable). |
-| **P9** | Especificación en proporción al riesgo. |
-| **P10** | Nada sensible en aplicaciones no autorizadas. |
+| P1 | Toda salida se verifica. |
+| P2 | Si la conversación se degrada, se abre una sesión nueva con un resumen. |
+| P3 | Una corrección repetida pasa al archivo de indicaciones (solo lo que el código no expresa). |
+| P4 | Una regla crítica se implementa como hook. |
+| P5 | Revisa el código alguien que no lo escribió. |
+| P6 | Se concede el menor permiso necesario. |
+| P7 | Se lee cada diff (el vibe coding se limita a prototipos descartables). |
+| P8 | Los tests se escriben antes de la implementación (salvo en prototipos descartables). |
+| P9 | La especificación es proporcional al riesgo. |
+| P10 | Ningún dato sensible entra en aplicaciones no autorizadas. |
 
-**Tres ideas para llevarse:**
+### Síntesis
 
-1. El modelo predice texto: **toda salida se verifica**.
-2. El **contexto y el harness** definen la calidad del resultado.
-3. Quien integra el código **lo entiende y responde por él**.
+El modelo predice texto y, por lo tanto, toda salida debe verificarse. La calidad del resultado depende del contexto y del harness en que trabaja el modelo. Por último, quien integra el código debe comprenderlo y es responsable de él.
 
----
+## Novedades posteriores a la clase (octubre y noviembre de 2026)
 
-## Novedades posteriores a la clase (octubre–noviembre 2026)
-
-> Estado al **28/11/2026**. Los benchmarks citados por los proveedores son **declaraciones propias**, no pruebas independientes.
+La información de esta sección corresponde al 28/11/2026. Los resultados de benchmarks que citan los proveedores son declaraciones propias y no constituyen evaluaciones independientes.
 
 ### Modelos lanzados en noviembre de 2026
 
-**Tabla actualizada por familia:**
+Familias de modelos por proveedor, actualizadas:
 
 | Proveedor | Mayor capacidad | Uso general | Bajo costo y alto volumen |
 |---|---|---|---|
-| Anthropic | **Claude Fable 5.2** (09/11) · luego Opus 5.5 | Claude Sonnet 5.5 | Claude Haiku 5.5 |
-| OpenAI | **GPT-6.2 Astra** (17/11) | **GPT-6.2 Sol** (17/11) | GPT-6 Luna |
-| Google | **Gemini 4 Carbon** (10/11) · Gemini 4 Argon (13/10) | **Gemini 4 Neon** (18/11) | **Gemini 4 Hydrogen** (12/11) |
+| Anthropic | Claude Fable 5.2 (09/11), seguido de Opus 5.5 | Claude Sonnet 5.5 | Claude Haiku 5.5 |
+| OpenAI | GPT-6.2 Astra (17/11) | GPT-6.2 Sol (17/11) | GPT-6 Luna |
+| Google | Gemini 4 Carbon (10/11) · Gemini 4 Argon (13/10) | Gemini 4 Neon (18/11) | Gemini 4 Hydrogen (12/11) |
 
-**Detalle:**
+Detalle de cada modelo:
 
-| Modelo | Fecha | Precio por 1M tokens (entrada / salida, USD) | Contexto | Notas |
+| Modelo | Fecha | Precio por 1M tokens (entrada / salida, USD) | Contexto | Observaciones |
 |---|---|---|---|---|
-| Claude Fable 5.2 | 09/11 | 8 / 40 (antes 10 / 50 en 5.1) | 1M | Nivel **Mythos**, por encima de Opus. Razona siempre; no admite forzar `tool_choice`. Disponible en Claude Code desde la 2.1.321. |
-| Claude Mythos 5.2 | 09/11 | 8 / 40 | 1M | Mismo modelo que Fable 5.2 con menos salvaguardas en biología y ciberseguridad; acceso restringido a organizaciones verificadas. |
-| Gemini 4 Carbon | 10/11 | 2 / 10 hasta el 30/11; luego 4 / 20 | 1M | Razonamiento profundo; foco en ingeniería de software y ciberseguridad. |
-| Gemini 4 Hydrogen | 12/11 | 1,50 / 7,50 | 1M | Reemplaza la línea "Flash"; modelo por defecto del agente de Antigravity; 4 niveles de razonamiento. |
+| Claude Fable 5.2 | 09/11 | 8 / 40 (antes 10 / 50 en 5.1) | 1M | Pertenece al nivel Mythos, superior a Opus. Razona siempre y no admite forzar `tool_choice`. Disponible en Claude Code desde la versión 2.1.321. |
+| Claude Mythos 5.2 | 09/11 | 8 / 40 | 1M | Mismo modelo que Fable 5.2, con menos salvaguardas en biología y ciberseguridad; su acceso está restringido a organizaciones verificadas. |
+| Gemini 4 Carbon | 10/11 | 2 / 10 hasta el 30/11; luego 4 / 20 | 1M | Razonamiento profundo, orientado a ingeniería de software y ciberseguridad. |
+| Gemini 4 Hydrogen | 12/11 | 1,50 / 7,50 | 1M | Reemplaza la línea "Flash"; es el modelo por defecto del agente de Antigravity y ofrece cuatro niveles de razonamiento. |
 | Gemini 4 Neon | 18/11 | 3 / 15 | 1M | Uso general; puede orquestar subagentes Hydrogen en paralelo. |
 | GPT-6.2 Astra | 17/11 | 8 / 40 | 1,05M | Disponible en Codex. |
 | GPT-6.2 Sol | 17/11 | 2 / 10 | 1,05M | Disponible en Codex. |
 
-**Otros lanzamientos de noviembre:** Kimi K3.1 Pro (Moonshot, pesos abiertos), Meta Muse Ember (09/11, modelo chico), Qwen4-Max (Alibaba, 16/11), Microsoft MAI Code 2 (17/11, específico para código), GLM-5.4 (Z.ai, 23/11).
+En noviembre también se lanzaron Kimi K3.1 Pro (Moonshot, con pesos abiertos), Meta Muse Ember (09/11, modelo pequeño), Qwen4-Max (Alibaba, 16/11), Microsoft MAI Code 2 (17/11, especializado en código) y GLM-5.4 (Z.ai, 23/11).
 
-**Retiros y cambios con fecha:**
+Retiros y cambios programados:
 
-- **30/11/2026:** se retira Claude Sonnet 4.5; se elimina el *fast mode* de Opus 4.8 en Claude Code.
-- **01/12/2026:** se duplican los precios de Gemini 4 Carbon y Argon.
-- **11/12/2026:** OpenAI apaga `gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `gpt-5-pro`, `o3` y `o3-pro`.
-- **22/01/2027:** se retira Claude Opus 4.5.
+- 30/11/2026: se retira Claude Sonnet 4.5 y se elimina el *fast mode* de Opus 4.8 en Claude Code.
+- 01/12/2026: se duplican los precios de Gemini 4 Carbon y Argon.
+- 11/12/2026: OpenAI desactiva `gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `gpt-5-pro`, `o3` y `o3-pro`.
+- 22/01/2027: se retira Claude Opus 4.5.
 
-> **Lección para la materia:** en un mes cambió la mitad de la tabla. Lo que se mantiene es el **criterio** (capacidad vs. costo vs. volumen, elegir por tarea) y la práctica de **fijar el modelo por nombre y fecha** en proyectos que deben ser reproducibles.
+En un mes cambió la mitad de la tabla de modelos. El criterio de selección, en cambio, se mantuvo: se compara capacidad, costo y volumen, y se elige el modelo según la tarea. En proyectos que deben ser reproducibles, el modelo se fija por nombre y fecha.
 
 ### Herramientas de programación
 
-**Claude Code** (2.1.308 → 2.1.32x):
+Claude Code (versiones 2.1.308 a 2.1.32x):
 
-- Endurecimiento de sandbox y permisos; `blockWritesOutsideWorkingDirectories`.
-- `ultrathink` ejecuta el turno con esfuerzo **xhigh**; variable `CLAUDE_CODE_SUBAGENT_EFFORT` para fijar el esfuerzo de los subagentes.
-- Modo no interactivo (`claude -p`) devuelve código de salida 1 ante errores (útil en CI).
-- Hooks del Agent SDK pueden **bloquear** una acción si fallan (`onFailure: "block"`).
-- Servidores MCP pueden pedir datos al usuario mediante formularios.
+- Se reforzaron el sandbox y los permisos, con la incorporación de `blockWritesOutsideWorkingDirectories`.
+- `ultrathink` ejecuta el turno con esfuerzo xhigh, y la variable `CLAUDE_CODE_SUBAGENT_EFFORT` fija el esfuerzo de los subagentes.
+- El modo no interactivo (`claude -p`) devuelve el código de salida 1 ante errores, lo que facilita su uso en integración continua.
+- Los hooks del Agent SDK pueden bloquear una acción cuando fallan (`onFailure: "block"`).
+- Los servidores MCP pueden solicitar datos al usuario mediante formularios.
 
-**Codex** (0.166 → 0.170):
+Codex (versiones 0.166 a 0.170):
 
-- DevDay 2026 (29/09): CLI renovada, **entornos en la nube** reutilizables (Codex Cloud) y revisiones de código automáticas.
-- 0.168/0.169 (13/11): paneles de conversación lateral, centro de control de agentes, configuración de proveedores de modelos desde la terminal.
+- En el DevDay 2026 (29/09) se presentaron una CLI renovada, entornos reutilizables en la nube (Codex Cloud) y revisiones de código automáticas.
+- Las versiones 0.168 y 0.169 (13/11) incorporaron paneles de conversación lateral, un centro de control de agentes y la configuración de proveedores de modelos desde la terminal.
 
-**Google Antigravity:**
+Google Antigravity:
 
-- **Orchestrator** (12/11): alterna automáticamente entre Gemini 4 Carbon (planificación) y Hydrogen (ejecución) dentro de una misma tarea, para reducir costo y tiempo.
-- **`/swarm`:** equipos de agentes en paralelo sobre varios *worktrees* para tareas de ingeniería grandes.
+- Orchestrator (12/11) alterna automáticamente entre Gemini 4 Carbon, para la planificación, y Hydrogen, para la ejecución, dentro de una misma tarea, con el fin de reducir costo y tiempo.
+- El comando `/swarm` coordina equipos de agentes en paralelo sobre varios *worktrees* para tareas de ingeniería de gran tamaño.
 
-**GitHub Copilot** (GitHub Universe, 28/10/2026):
+GitHub Copilot (anuncios de GitHub Universe, 28/10/2026):
 
-- **Copilot Fusion:** elige qué modelo (o combinación) resuelve cada paso de una tarea según lo que requiere (razonamiento, generación, depuración, herramientas).
-- **Copilot Projects:** sesiones de agentes en paralelo sobre varios repositorios, con continuidad entre app, VS Code, terminal y web.
-- **Agent Plugins 1.0** (agosto 2026): un plugin construido una vez funciona en varias herramientas compatibles.
-- **Octoverse 2026:** en septiembre, **más del 40 % de los pull requests empezó con un borrador de un agente** (17 % en marzo).
+- Copilot Fusion elige qué modelo, o qué combinación de modelos, resuelve cada paso de una tarea según lo que ese paso requiere: razonamiento, generación, depuración o uso de herramientas.
+- Copilot Projects permite ejecutar sesiones de agentes en paralelo sobre varios repositorios, con continuidad entre la aplicación, VS Code, la terminal y la web.
+- Con Agent Plugins 1.0 (agosto de 2026), un plugin construido una vez funciona en varias herramientas compatibles.
+- Según el informe Octoverse 2026, en septiembre más del 40 % de los pull requests comenzó con un borrador generado por un agente, frente al 17 % de marzo.
 
 ### Estándares
 
 | Estándar | Novedad |
 |---|---|
-| **Agent Skills** | Donado por Anthropic a la AAIF el **22/10/2026**. El formato `SKILL.md` no cambia (solo `name` y `description` obligatorios); cambia la gobernanza: versiones, propuestas formales y guía de seguridad. |
-| **AAIF** | Pasa a **10 proyectos**: A2A, Agent Router, agentgateway, AGENTS.md, goose, MCP, y los nuevos Agent Skills, Open Responses (OpenAI), OpenEnv (Hugging Face) y OpenSandbox (Alibaba). |
-| **MCP 2026-07-28** | Núcleo sin estado (petición/respuesta), solicitudes de varias idas y vueltas, enrutamiento por encabezados, listas cacheables, autorización endurecida (validación obligatoria del parámetro `iss`) y marco formal de extensiones. Ventana de 12 meses para abandonar versiones anteriores. |
-| **AGENTS.md** | Más de 60.000 repositorios lo usan. Claude Code lo lee desde la 2.1.277 si no hay CLAUDE.md. |
-| **Spec Kit** | Versión 1.x estable (1.0.11 el 24/09/2026); integraciones con más de 30 agentes. |
-
----
+| Agent Skills | Anthropic lo donó a la AAIF el 22/10/2026. El formato `SKILL.md` no cambia (solo `name` y `description` son obligatorios); cambia la gobernanza, que ahora incluye versiones, propuestas formales y una guía de seguridad. |
+| AAIF | Pasa a administrar diez proyectos: A2A, Agent Router, agentgateway, AGENTS.md, goose y MCP, a los que se suman Agent Skills, Open Responses (OpenAI), OpenEnv (Hugging Face) y OpenSandbox (Alibaba). |
+| MCP 2026-07-28 | Núcleo sin estado (petición y respuesta), solicitudes con varias idas y vueltas, enrutamiento por encabezados, listas cacheables, autorización reforzada (con validación obligatoria del parámetro `iss`) y un marco formal de extensiones. Las versiones anteriores tienen un plazo de 12 meses para dejar de usarse. |
+| AGENTS.md | Lo usan más de 60.000 repositorios. Claude Code lo lee desde la versión 2.1.277 cuando no hay CLAUDE.md. |
+| Spec Kit | Versión 1.x estable (1.0.11, publicada el 24/09/2026), con integraciones para más de 30 agentes. |
 
 ## Conceptos complementarios
 
-Conceptos que no estaban en la clase o aparecieron después, y conviene incorporar.
+Esta sección reúne conceptos que no se trataron en la clase o que surgieron después de ella.
 
 ### 1. Esfuerzo de razonamiento
 
-Los modelos actuales "piensan" (generan tokens de razonamiento internos) antes de responder. El **nivel de esfuerzo** (*effort*: `low`, `medium`, `high`, `xhigh`, `max`) regula cuánto razonan.
+Los modelos actuales generan tokens de razonamiento internos antes de responder. El **nivel de esfuerzo** (*effort*: `low`, `medium`, `high`, `xhigh` o `max`) regula la cantidad de razonamiento.
 
-- Más esfuerzo → mejores resultados en tareas difíciles, **más costo y latencia** (los tokens de razonamiento se facturan como salida).
-- Se elige por tarea, igual que el modelo: una búsqueda simple no necesita `xhigh`.
-- En subagentes conviene fijarlo explícitamente (p. ej., revisor con esfuerzo alto, buscador con esfuerzo bajo).
+Un esfuerzo mayor mejora los resultados en tareas difíciles, pero aumenta el costo y la latencia, ya que los tokens de razonamiento se facturan como tokens de salida. Por eso el esfuerzo, al igual que el modelo, se elige según la tarea: una búsqueda simple no requiere el nivel `xhigh`. En los subagentes conviene fijarlo de forma explícita; por ejemplo, un esfuerzo alto para el revisor y uno bajo para el buscador.
 
 ### 2. Enrutamiento y orquestación multimodelo
 
-En lugar de un único modelo para toda la tarea, el harness **asigna modelos por paso**: uno caro para planificar y revisar, uno barato y rápido para ejecutar pasos mecánicos (Copilot Fusion, Antigravity Orchestrator, subagentes con otro modelo).
+En lugar de usar un único modelo para toda la tarea, el harness asigna un modelo a cada paso: uno costoso para planificar y revisar, y otro económico y rápido para los pasos mecánicos. Copilot Fusion, Antigravity Orchestrator y los subagentes configurados con otro modelo aplican este enfoque.
 
-Relación con la materia: es una aplicación del patrón **Strategy** a nivel de sistema (la estrategia de resolución cambia según el paso), y un ejemplo de **costo vs. calidad** como criterio de diseño.
+En términos de la materia, se trata de una aplicación del patrón Strategy a nivel de sistema, porque la estrategia de resolución cambia según el paso, y de un ejemplo de la relación entre costo y calidad como criterio de diseño.
 
 ### 3. Equipos de agentes en paralelo y worktrees
 
-Varios agentes trabajan a la vez, cada uno en su **git worktree** (copia de trabajo aislada de la misma rama o de ramas distintas), y un orquestador integra.
+En este esquema, varios agentes trabajan simultáneamente, cada uno en su propio **git worktree** (una copia de trabajo aislada, de la misma rama o de ramas distintas), y un orquestador integra los resultados. El esquema conviene cuando las tareas son independientes.
 
-- Conviene cuando las tareas son **independientes**.
-- **Cuidado:** el estudio *CooperBench* (2026) encontró tasas de éxito **≈ 30 % menores** cuando los agentes colaboran en una tarea que cuando la resuelven solos. Coordinar sigue siendo difícil: más agentes no es automáticamente mejor.
+Sin embargo, el estudio *CooperBench* (2026) observó tasas de éxito aproximadamente un 30 % menores cuando los agentes colaboran en una tarea que cuando la resuelven por separado. La coordinación entre agentes sigue siendo un problema abierto, y aumentar la cantidad de agentes no mejora el resultado de forma automática.
 
 ### 4. Agentes asíncronos en la nube
 
-El agente corre en un entorno remoto, sin la computadora del desarrollador encendida, y entrega un **pull request** para revisar (Codex Cloud, Copilot coding agent, sesiones en la nube de Claude Code).
+En esta modalidad, el agente se ejecuta en un entorno remoto, sin que la computadora del desarrollador esté encendida, y entrega un pull request para revisión. Codex Cloud, el agente de programación de Copilot y las sesiones en la nube de Claude Code funcionan de este modo.
 
-- El flujo base no cambia: el PR **se revisa como cualquier otro** (P5, P7).
-- El entorno remoto debe tener **solo los secretos y permisos necesarios** (P6, P10).
+El flujo base no cambia: el pull request se revisa como cualquier otro (P5, P7), y el entorno remoto debe contar solo con los secretos y permisos necesarios (P6, P10).
 
 ### 5. Seguridad: inyección de prompts y trifecta letal
 
-**Inyección de prompts:** texto no confiable (un issue, una página web, un archivo, la respuesta de un servidor MCP) contiene instrucciones que el modelo termina siguiendo. El modelo procesa instrucciones y datos **por el mismo canal**, así que no hay una separación garantizada. OWASP la ubica como la vulnerabilidad n.º 1 de aplicaciones con LLM.
+La **inyección de prompts** ocurre cuando un contenido no confiable, como un issue, una página web, un archivo o la respuesta de un servidor MCP, incluye instrucciones que el modelo termina siguiendo. Como el modelo recibe instrucciones y datos por el mismo canal, no existe una separación garantizada entre ambos. OWASP ubica esta vulnerabilidad en el primer lugar de su clasificación para aplicaciones con LLM.
 
-**Trifecta letal** (Simon Willison, 2025): un agente es explotable para robar datos cuando combina:
+Simon Willison (2025) denominó **trifecta letal** a la combinación de tres capacidades que vuelve explotable a un agente para el robo de datos:
 
-1. Acceso a **datos privados**,
-2. Exposición a **contenido no confiable**,
-3. Capacidad de **comunicarse hacia afuera** (red, correo, issues públicos).
+1. acceso a datos privados;
+2. exposición a contenido no confiable;
+3. capacidad de comunicarse hacia el exterior (red, correo o issues públicos).
 
-Un agente de programación casi siempre cumple (1), así que la defensa consiste en **cortar (2) o (3)**:
+Un agente de programación casi siempre cumple la primera condición, de modo que la defensa consiste en eliminar la segunda o la tercera:
 
 | Medida | Práctica relacionada |
 |---|---|
 | Sandbox y red restringida por defecto | P6 |
 | Hooks `PreToolUse` que bloquean comandos y destinos | P4 |
-| Instalar solo skills, plugins y servidores MCP de origen conocido y **leer lo que ejecutan** | P6, P10 |
-| No poner credenciales en el contexto | P10 |
-| Revisión humana de todo cambio que llega desde un agente | P5, P7 |
+| Instalar solo skills, plugins y servidores MCP de origen conocido, y leer lo que ejecutan | P6, P10 |
+| No incluir credenciales en el contexto | P10 |
+| Revisión humana de todo cambio que proviene de un agente | P5, P7 |
 
-**Cadena de suministro:** skills, plugins y servidores MCP son **código y texto que el agente ejecuta o obedece**. Se tratan como dependencias: origen conocido, versión fijada, revisión.
+Las skills, los plugins y los servidores MCP son código y texto que el agente ejecuta u obedece. Por lo tanto, forman parte de la cadena de suministro del proyecto y se tratan como dependencias: deben tener origen conocido, versión fijada y revisión.
 
-### 6. Protocolos entre agentes: A2A vs. MCP
+### 6. Protocolos entre agentes: A2A y MCP
 
-- **MCP:** agente ↔ **herramientas y datos**.
-- **A2A** (*Agent2Agent*, hoy en la AAIF): agente ↔ **otro agente** (descubrir capacidades, delegar tareas, intercambiar resultados).
+MCP conecta a un agente con herramientas y datos. **A2A** (*Agent2Agent*), administrado actualmente por la AAIF, conecta a un agente con otro agente: permite descubrir capacidades, delegar tareas e intercambiar resultados.
 
 ### 7. Plugins y marketplaces
 
-Un **plugin** empaqueta varias piezas del harness (skills, hooks, subagentes, servidores MCP, comandos) para instalarlas juntas. Facilita compartir la configuración de un equipo, pero **amplía la superficie de riesgo**: un plugin puede traer hooks que se ejecutan solos.
+Un **plugin** empaqueta varias piezas del harness (skills, hooks, subagentes, servidores MCP y comandos) para instalarlas en conjunto. Los plugins facilitan compartir la configuración de un equipo, pero también amplían la superficie de riesgo, ya que un plugin puede incluir hooks que se ejecutan automáticamente.
 
 ### 8. Evaluación de agentes
 
-Los modelos y agentes se comparan con **benchmarks** (SWE-bench, Terminal-Bench, MCP Atlas, Agent Arena, índices de Artificial Analysis). Criterios para leerlos:
-
-- ¿Quién lo midió? Las cifras de los anuncios son del proveedor.
-- ¿Mide la tarea que me interesa? (Un benchmark de terminal no dice nada de C# con xUnit.)
-- ¿Cuánto costó llegar al resultado? (Tokens, tiempo, esfuerzo usado.)
-- La mejor evaluación para un equipo son **sus propios tests** sobre **sus propias tareas**.
-
----
+Los modelos y agentes se comparan mediante benchmarks como SWE-bench, Terminal-Bench, MCP Atlas, Agent Arena o los índices de Artificial Analysis. Al interpretar sus resultados conviene considerar quién realizó la medición, dado que las cifras de los anuncios provienen del propio proveedor; si el benchmark mide la tarea de interés (un benchmark de terminal no informa sobre el desempeño en C# con xUnit); y cuánto costó alcanzar el resultado en tokens, tiempo y nivel de esfuerzo. Para un equipo, la evaluación más pertinente surge de ejecutar sus propios tests sobre sus propias tareas.
 
 ## Glosario
 
 | Término | Definición |
 |---|---|
-| **A2A** | Protocolo abierto para que agentes se comuniquen entre sí. |
-| **AAIF** | Agentic AI Foundation (Linux Foundation). Administra MCP, AGENTS.md, Agent Skills, A2A y otros estándares. |
-| **Agente** | Modelo que trabaja en bucle con herramientas hasta cumplir un objetivo. |
-| **AGENTS.md** | Archivo abierto de indicaciones del proyecto para agentes de programación. |
-| **Alucinación** | Respuesta falsa con apariencia correcta. |
-| **CLAUDE.md** | Archivo de indicaciones del proyecto para Claude Code. |
-| **Corpus** | Conjunto de documentos propios usado en RAG. |
-| **Deuda técnica** | Costo futuro de los atajos y de las decisiones que dificultan modificar el código. |
-| **Diff** | Diferencias entre la versión anterior y la nueva del código. |
-| **Embedding** | Vector numérico que representa el significado de un fragmento. |
-| **Esfuerzo (effort)** | Cuánto razona un modelo antes de responder; afecta calidad, costo y latencia. |
-| **Fecha de corte** | Último momento cubierto por el entrenamiento. |
-| **Harness** | Todo lo que rodea al modelo en un agente: decide qué ve, qué puede hacer y qué se verifica. |
-| **Hook** | Script que se ejecuta en un evento del ciclo del agente. |
-| **Ingeniería de contexto** | Decidir qué entra al contexto y qué queda afuera. |
-| **Inyección de prompts** | Instrucciones maliciosas escondidas en contenido que el agente lee. |
-| **LLM** | Modelo de lenguaje de gran tamaño; genera texto prediciendo el siguiente token. |
-| **MCP** | Model Context Protocol: protocolo abierto para conectar agentes con herramientas y datos. |
-| **Memoria del proyecto** | Archivos que conservan decisiones y convenciones entre sesiones. |
-| **Plugin** | Paquete que agrupa skills, hooks, subagentes y servidores MCP. |
-| **Programación agéntica** | Delegar tareas completas a un agente, con supervisión humana. |
-| **Prompt** | El pedido de cada turno. |
-| **RAG** | Generación aumentada por recuperación: el modelo consulta un corpus antes de responder. |
-| **Sandbox** | Entorno que limita lo que el agente puede leer, escribir o ejecutar. |
-| **SDD** | Desarrollo guiado por especificación: spec → plan → tareas → código. |
-| **Skill** | Procedimiento empaquetado que el agente carga cuando lo necesita. |
-| **Sobreingeniería** | Complejidad que la tarea no requiere. |
-| **Subagente** | Agente con contexto propio que devuelve un resultado acotado a un orquestador. |
-| **TDD** | Desarrollo guiado por tests: rojo → verde → refactor. |
-| **Temperatura** | Grado de azar al elegir el próximo token. |
-| **Token** | Unidad en la que se parte el texto para el modelo. |
-| **Transformer** | Arquitectura de red neuronal basada en atención (2017). |
-| **Trifecta letal** | Datos privados + contenido no confiable + comunicación externa: combinación que hace explotable a un agente. |
-| **Ventana de contexto** | Todo lo que el modelo recibe en una interacción, medido en tokens. |
-| **Vibe coding** | Aceptar código generado sin leerlo en detalle; solo para prototipos descartables. |
-| **Worktree** | Copia de trabajo adicional de un repositorio git; permite agentes en paralelo sin pisarse. |
-| **YAGNI** | *You Aren't Gonna Need It*: no construir lo que todavía no hace falta. |
-
----
+| A2A | Protocolo abierto para la comunicación entre agentes. |
+| AAIF | Agentic AI Foundation (Linux Foundation). Administra MCP, AGENTS.md, Agent Skills, A2A y otros estándares. |
+| Agente | Modelo que trabaja en un ciclo con herramientas hasta cumplir un objetivo. |
+| AGENTS.md | Formato abierto de archivo de indicaciones del proyecto para agentes de programación. |
+| Alucinación | Respuesta falsa con apariencia correcta. |
+| CLAUDE.md | Archivo de indicaciones del proyecto para Claude Code. |
+| Corpus | Conjunto de documentos propios que se usa en RAG. |
+| Deuda técnica | Costo futuro de los atajos y de las decisiones que dificultan modificar el código. |
+| Diff | Diferencias entre la versión anterior y la nueva del código. |
+| Embedding | Vector numérico que representa el significado de un fragmento de texto. |
+| Esfuerzo (effort) | Cantidad de razonamiento que realiza un modelo antes de responder; incide en la calidad, el costo y la latencia. |
+| Fecha de corte | Último momento cubierto por los datos de entrenamiento. |
+| Harness | Conjunto de elementos que rodean al modelo en un agente y determinan qué ve, qué puede hacer y qué se verifica. |
+| Hook | Script que se ejecuta ante un evento del ciclo del agente. |
+| Ingeniería de contexto | Decisión sobre qué información entra al contexto y cuál queda afuera. |
+| Inyección de prompts | Instrucciones maliciosas ocultas en contenido que el agente lee. |
+| LLM | Modelo de lenguaje de gran tamaño, que genera texto prediciendo el siguiente token. |
+| MCP | Model Context Protocol: protocolo abierto para conectar agentes con herramientas y datos. |
+| Memoria del proyecto | Archivos que conservan decisiones y convenciones entre sesiones. |
+| Plugin | Paquete que agrupa skills, hooks, subagentes y servidores MCP. |
+| Programación agéntica | Delegación de tareas completas a un agente, con supervisión humana. |
+| Prompt | Pedido que se formula al modelo en cada turno. |
+| RAG | Generación aumentada por recuperación: el modelo consulta un corpus antes de responder. |
+| Sandbox | Entorno que limita lo que el agente puede leer, escribir o ejecutar. |
+| SDD | Desarrollo guiado por especificación: especificación, plan, tareas y, por último, código. |
+| Skill | Procedimiento empaquetado que el agente carga cuando lo necesita. |
+| Sobreingeniería | Complejidad que la tarea no requiere. |
+| Subagente | Agente con contexto propio que devuelve un resultado acotado a un orquestador. |
+| TDD | Desarrollo guiado por tests, con el ciclo rojo, verde y refactor. |
+| Temperatura | Grado de aleatoriedad en la elección del próximo token. |
+| Token | Unidad en la que se divide el texto para su procesamiento por el modelo. |
+| Transformer | Arquitectura de red neuronal basada en el mecanismo de atención (2017). |
+| Trifecta letal | Combinación de acceso a datos privados, exposición a contenido no confiable y comunicación externa, que vuelve explotable a un agente. |
+| Ventana de contexto | Conjunto de información que el modelo recibe en una interacción, medido en tokens. |
+| Vibe coding | Aceptación de código generado sin leerlo en detalle; se limita a prototipos descartables. |
+| Worktree | Copia de trabajo adicional de un repositorio git, que permite a varios agentes trabajar en paralelo sin interferir entre sí. |
+| YAGNI | *You Aren't Gonna Need It*: principio según el cual no se construye lo que todavía no es necesario. |
 
 ## Fuentes
 
-### De la clase
+### Fuentes de la clase
 
-**Modelos (2026):** TechNews, Claude Opus 5.5 (23/09/2026) · INSIDE, Claude Sonnet 5.5 (29/09/2026) · Changelog Claude Code 2.1.293, Haiku 5.5 (07/10/2026) · Presenc AI, línea de modelos Gemini (01/10/2026) · TechNews, GPT-6 Sol y Luna (23/09/2026) · Codex CLI 0.161.0, GPT-6.1 Sol por defecto (07/10/2026).
+Modelos (2026): TechNews, Claude Opus 5.5 (23/09/2026); INSIDE, Claude Sonnet 5.5 (29/09/2026); Changelog de Claude Code 2.1.293, Haiku 5.5 (07/10/2026); Presenc AI, línea de modelos Gemini (01/10/2026); TechNews, GPT-6 Sol y Luna (23/09/2026); Codex CLI 0.161.0, GPT-6.1 Sol por defecto (07/10/2026).
 
-**Herramientas (2026):** documentación oficial de Claude Code (memoria, AGENTS.md e importaciones; modos de permiso; skills; hooks) · documentación oficial de Codex (comandos, AGENTS.md, hooks, subagentes).
+Herramientas (2026): documentación oficial de Claude Code (memoria, AGENTS.md e importaciones; modos de permiso; skills; hooks); documentación oficial de Codex (comandos, AGENTS.md, hooks, subagentes).
 
-**Estándares:** OpenAI, Agentic AI Foundation y AGENTS.md (09/12/2025) · Especificación MCP 2026-07-28 · Agent Skills, estándar abierto (18/12/2025) · GitHub Spec Kit, historia y versión 1.0.0 · Spec Kit PR 2699, SDD selectivo (26/05/2026) · [agents.md](https://agents.md).
+Estándares: OpenAI, Agentic AI Foundation y AGENTS.md (09/12/2025); especificación MCP 2026-07-28; Agent Skills, estándar abierto (18/12/2025); GitHub Spec Kit, historia y versión 1.0.0; Spec Kit PR 2699, SDD selectivo (26/05/2026); [agents.md](https://agents.md).
 
-**Estudio y cursada:** Gloaguen et al., *Evaluating AGENTS.md*, arXiv 2602.11988v2 (23/06/2026) · Böckeler, *Harness engineering*, martinfowler.com (02/04/2026) · Osmani, *Agent Harness Engineering* (19/04/2026) · *Harness Engineering*, arXiv 2609.00006 · Google Workspace Updates, NotebookLM en Classroom (27/04/2026) · Glasp, comparación de modos de estudio (2026) · Fowler, *Technical Debt* y *Yagni* · Ley 25.326 de Protección de los Datos Personales.
+Estudios y recursos para la cursada: Gloaguen et al., *Evaluating AGENTS.md*, arXiv 2602.11988v2 (23/06/2026); Böckeler, *Harness engineering*, martinfowler.com (02/04/2026); Osmani, *Agent Harness Engineering* (19/04/2026); *Harness Engineering*, arXiv 2609.00006; Google Workspace Updates, NotebookLM en Classroom (27/04/2026); Glasp, comparación de modos de estudio (2026); Fowler, *Technical Debt* y *Yagni*; Ley 25.326 de Protección de los Datos Personales.
 
-**Historia:** Vaswani et al., *Attention Is All You Need* (2017) · Lewis et al., *Retrieval-Augmented Generation* (2020) · Brown et al., *Language Models are Few-Shot Learners* (2020) · Yao et al., *ReAct* (2022) · OpenAI, *Introducing ChatGPT* (30/11/2022) · OpenAI, *Function calling* (13/06/2023) · Anthropic, *Introducing the Model Context Protocol* (25/11/2024) · Karpathy en X, vibe coding (02/02/2025) · Willison, *Context engineering* (27/06/2025) · GitHub Blog, *Spec-driven development* (02/09/2025) · Anthropic, *Introducing Agent Skills* (16/10/2025).
+Historia: Vaswani et al., *Attention Is All You Need* (2017); Lewis et al., *Retrieval-Augmented Generation* (2020); Brown et al., *Language Models are Few-Shot Learners* (2020); Yao et al., *ReAct* (2022); OpenAI, *Introducing ChatGPT* (30/11/2022); OpenAI, *Function calling* (13/06/2023); Anthropic, *Introducing the Model Context Protocol* (25/11/2024); Karpathy en X, vibe coding (02/02/2025); Willison, *Context engineering* (27/06/2025); GitHub Blog, *Spec-driven development* (02/09/2025); Anthropic, *Introducing Agent Skills* (16/10/2025).
 
-### Agregadas en la actualización (noviembre 2026)
+### Fuentes agregadas en la actualización de noviembre de 2026
 
-- Changelog oficial de Claude Code — <https://code.claude.com/docs/en/changelog>
-- Claude World, *What's New in Claude Code: November 2026 (v2.1.308–2.1.318)* — <https://claude-world.com/articles/claude-code-november-2026-whats-new/>
-- Simon Willison, AGENTS.md en Claude Code 2.1.277 (18/09/2026) — <https://simonwillison.net/2026/Sep/18/thariq-shihipar/>
-- TecAdmin, *November 2026 AI Model Releases* — <https://tecadmin.net/november-2026-ai-model-releases/>
-- LLM Gateway, línea de tiempo de modelos — <https://llmgateway.io/timeline>
-- Google Antigravity, *Gemini 4 Hydrogen and Orchestrator* — <https://antigravity.google/blog/gemini-4-hydrogen-in-google-antigravity>
-- The New Stack, Gemini 4 y Orchestrator (12/11/2026) — <https://thenewstack.io/?p=22843541>
-- The Next Web, Copilot Fusion y Octoverse 2026 — <https://thenextweb.com/news/github-universe-copilot-fusion-octoverse-agents>
-- InfoWorld, Copilot multiagente y CooperBench — <https://www.infoworld.com/article/4242710/github-bets-on-multi-agent-software-development-with-copilot-overhaul.html>
-- Havoptic, Codex CLI noviembre 2026 — <https://www.havoptic.com/releases/openai-codex/2026/11>
-- Anthropic, *Donating Agent Skills to the Agentic AI Foundation* (22/10/2026) — <https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation>
-- AAIF, *Agent Skills: Sharing Team Expertise Across AI Agents* — <https://aaif.io/blog/agent-skills-sharing-team-expertise-across-ai-agents>
-- Developers Digest, *Agent Skills Moves to the AAIF* — <https://www.developersdigest.tech/blog/agent-skills-agentic-ai-foundation-what-changes-2026>
-- Blog de MCP — <https://blog.modelcontextprotocol.io/>
-- Anthropic, *Bringing MCP 2026-07-28 to Claude* — <https://claude.com/blog/bringing-mcp-2026-07-28-to-claude>
-- GitHub Spec Kit — <https://github.github.com/spec-kit/>
-- Maloyan y Namiot, *Prompt Injection Attacks on Agentic Coding Assistants*, arXiv 2601.17548 — <https://arxiv.org/abs/2601.17548>
-- Help Net Security, OWASP y la inyección de prompts en producción (06/2026) — <https://helpnetsecurity.com/2026/06/11/owasp-prompt-injection-ai-security-failures>
-- Software Mansion, *Agentic Engineering: Security* (trifecta letal) — <https://agentic-engineering.swmansion.com/becoming-productive/security/>
+- Changelog oficial de Claude Code. <https://code.claude.com/docs/en/changelog>
+- Claude World, *What's New in Claude Code: November 2026 (v2.1.308–2.1.318)*. <https://claude-world.com/articles/claude-code-november-2026-whats-new/>
+- Simon Willison, AGENTS.md en Claude Code 2.1.277 (18/09/2026). <https://simonwillison.net/2026/Sep/18/thariq-shihipar/>
+- TecAdmin, *November 2026 AI Model Releases*. <https://tecadmin.net/november-2026-ai-model-releases/>
+- LLM Gateway, línea de tiempo de modelos. <https://llmgateway.io/timeline>
+- Google Antigravity, *Gemini 4 Hydrogen and Orchestrator*. <https://antigravity.google/blog/gemini-4-hydrogen-in-google-antigravity>
+- The New Stack, Gemini 4 y Orchestrator (12/11/2026). <https://thenewstack.io/?p=22843541>
+- The Next Web, Copilot Fusion y Octoverse 2026. <https://thenextweb.com/news/github-universe-copilot-fusion-octoverse-agents>
+- InfoWorld, Copilot multiagente y CooperBench. <https://www.infoworld.com/article/4242710/github-bets-on-multi-agent-software-development-with-copilot-overhaul.html>
+- Havoptic, Codex CLI, noviembre de 2026. <https://www.havoptic.com/releases/openai-codex/2026/11>
+- Anthropic, *Donating Agent Skills to the Agentic AI Foundation* (22/10/2026). <https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation>
+- AAIF, *Agent Skills: Sharing Team Expertise Across AI Agents*. <https://aaif.io/blog/agent-skills-sharing-team-expertise-across-ai-agents>
+- Developers Digest, *Agent Skills Moves to the AAIF*. <https://www.developersdigest.tech/blog/agent-skills-agentic-ai-foundation-what-changes-2026>
+- Blog de MCP. <https://blog.modelcontextprotocol.io/>
+- Anthropic, *Bringing MCP 2026-07-28 to Claude*. <https://claude.com/blog/bringing-mcp-2026-07-28-to-claude>
+- GitHub Spec Kit. <https://github.github.com/spec-kit/>
+- Maloyan y Namiot, *Prompt Injection Attacks on Agentic Coding Assistants*, arXiv 2601.17548. <https://arxiv.org/abs/2601.17548>
+- Help Net Security, OWASP y la inyección de prompts en producción (06/2026). <https://helpnetsecurity.com/2026/06/11/owasp-prompt-injection-ai-security-failures>
+- Software Mansion, *Agentic Engineering: Security* (trifecta letal). <https://agentic-engineering.swmansion.com/becoming-productive/security/>
+
+## Cómo citar este documento
+
+Formato APA (7.ª edición):
+
+Gómez, M. (2026). *IA generativa y programación agéntica (2026)* [Material de consulta, Complejidad Temporal y Patrones de Diseño, Ingeniería en Informática, Universidad Nacional Arturo Jauretche]. Recuperado el 28 de noviembre de 2026, de https://github.com/maurogmz/ia-programacion-asistida/blob/main/docs/01-ia-generativa-y-programacion-agentica.md
+
+Como el documento se actualiza periódicamente, al citarlo conviene indicar la fecha de consulta y la fecha de última actualización que figura en el [README](../README.md).
