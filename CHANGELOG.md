@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-16 · Verificación de modelos y novedades de diciembre
+
+- `docs/01-ia-generativa-y-programacion-agentica.md`: se verificaron en fuentes oficiales los retiros y cambios de precio previstos entre el 30/11 y el 11/12, que ahora figuran como vigentes.
+- Modelos: se agregó GPT-6.3 Astra (11/12), se actualizó el precio de Gemini 4 Carbon y se registró la discontinuación de Gemini 4 Argon (15/12).
+- Herramientas: novedades de Claude Code hasta 2.1.351, Codex hasta 0.178 y GitHub Copilot. Se corrigió el modelo por defecto de Antigravity, que es Gemini 4 Neon desde el 18/11.
+- La subsección de estándares no se revisó y conserva la fecha 28/11/2026.
+- Cambiaron dos anclas internas: `#novedades-posteriores-a-la-clase-octubre-a-diciembre-de-2026` y `#modelos-lanzados-en-noviembre-y-diciembre-de-2026`.
+
 ## 2026-11-28 · Diagramas de las etapas 2 a 6
 
 - `docs/01-ia-generativa-y-programacion-agentica.md`: se agregaron 17 diagramas SVG en `docs/img/`, con el mismo estilo que el de la Etapa 1 y texto alternativo descriptivo.

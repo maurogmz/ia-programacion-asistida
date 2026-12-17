@@ -1,7 +1,7 @@
 # IA generativa y programación agéntica (2026)
 
 > Material de consulta de la asignatura Complejidad Temporal y Patrones de Diseño (CTyPDS), Ingeniería en Informática, Universidad Nacional Arturo Jauretche (UNAJ).
-> Autor: Ing. Mauro Gómez. Basado en la presentación *IA generativa y programación agéntica en 2026* (segundo cuatrimestre de 2026), con información actualizada al 28/11/2026.
+> Autor: Ing. Mauro Gómez. Basado en la presentación *IA generativa y programación agéntica en 2026* (segundo cuatrimestre de 2026), con información actualizada al 16/12/2026.
 
 El documento sigue el orden de la clase. Las etapas 1 a 3 explican qué es un modelo de lenguaje y cómo funciona; las etapas 4 y 5 tratan su uso con criterio profesional; las etapas 6 a 8 sintetizan los conceptos y los aplican a un caso. Las secciones finales reúnen las novedades posteriores a la clase, conceptos complementarios, un glosario y las fuentes.
 
@@ -18,7 +18,7 @@ Los conceptos aquí descriptos tienden a mantenerse, mientras que los nombres de
 7. [Dos herramientas, una misma tarea](#etapa-7--dos-herramientas-una-misma-tarea)
 8. [Caso integrador: agenda de consultas](#etapa-8--caso-integrador-agenda-de-consultas-de-la-cátedra)
 9. [Las diez prácticas (P1-P10)](#las-diez-prácticas-p1-p10)
-10. [Novedades posteriores a la clase (octubre y noviembre de 2026)](#novedades-posteriores-a-la-clase-octubre-y-noviembre-de-2026)
+10. [Novedades posteriores a la clase (octubre a diciembre de 2026)](#novedades-posteriores-a-la-clase-octubre-a-diciembre-de-2026)
 11. [Conceptos complementarios](#conceptos-complementarios)
 12. [Glosario](#glosario)
 13. [Fuentes](#fuentes)
@@ -75,7 +75,7 @@ Modelos vigentes en la fecha de la clase (octubre de 2026):
 | OpenAI | GPT-6 Astra | GPT-6.1 Sol (por defecto en Codex CLI, 07/10) | GPT-6 Luna (22/09) |
 | Google | Gemini 3.1 Pro (vista previa) | Gemini 3.8 Flash (02/09) | Gemini 3.5 Flash-Lite (21/07) |
 
-La tabla actualizada al 28/11/2026 se encuentra en [Modelos lanzados en noviembre de 2026](#modelos-lanzados-en-noviembre-de-2026).
+La tabla actualizada al 16/12/2026 se encuentra en [Modelos lanzados en noviembre y diciembre de 2026](#modelos-lanzados-en-noviembre-y-diciembre-de-2026).
 
 ## Etapa 2 · Cómo se le comunica una tarea al modelo
 
@@ -662,19 +662,19 @@ Especificación → Plan → Tareas → TDD → Hooks → Revisor
 
 El modelo predice texto y, por lo tanto, toda salida debe verificarse. La calidad del resultado depende del contexto y del harness en que trabaja el modelo. Por último, quien integra el código debe comprenderlo y es responsable de él.
 
-## Novedades posteriores a la clase (octubre y noviembre de 2026)
+## Novedades posteriores a la clase (octubre a diciembre de 2026)
 
-La información de esta sección corresponde al 28/11/2026. Los resultados de benchmarks que citan los proveedores son declaraciones propias y no constituyen evaluaciones independientes.
+La información sobre modelos y herramientas corresponde al 16/12/2026; la de estándares, al 28/11/2026. Los resultados de benchmarks que citan los proveedores son declaraciones propias y no constituyen evaluaciones independientes.
 
-### Modelos lanzados en noviembre de 2026
+### Modelos lanzados en noviembre y diciembre de 2026
 
 Familias de modelos por proveedor, actualizadas:
 
 | Proveedor | Mayor capacidad | Uso general | Bajo costo y alto volumen |
 |---|---|---|---|
 | Anthropic | Claude Fable 5.2 (09/11), seguido de Opus 5.5 | Claude Sonnet 5.5 | Claude Haiku 5.5 |
-| OpenAI | GPT-6.2 Astra (17/11) | GPT-6.2 Sol (17/11) | GPT-6 Luna |
-| Google | Gemini 4 Carbon (10/11) · Gemini 4 Argon (13/10) | Gemini 4 Neon (18/11) | Gemini 4 Hydrogen (12/11) |
+| OpenAI | GPT-6.3 Astra (11/12) | GPT-6.2 Sol (17/11) | GPT-6 Luna |
+| Google | Gemini 4 Carbon (10/11) | Gemini 4 Neon (18/11) | Gemini 4 Hydrogen (12/11) |
 
 Detalle de cada modelo:
 
@@ -682,49 +682,62 @@ Detalle de cada modelo:
 |---|---|---|---|---|
 | Claude Fable 5.2 | 09/11 | 8 / 40 (antes 10 / 50 en 5.1) | 1M | Pertenece al nivel Mythos, superior a Opus. Razona siempre y no admite forzar `tool_choice`. Disponible en Claude Code desde la versión 2.1.321. |
 | Claude Mythos 5.2 | 09/11 | 8 / 40 | 1M | Mismo modelo que Fable 5.2, con menos salvaguardas en biología y ciberseguridad; su acceso está restringido a organizaciones verificadas. |
-| Gemini 4 Carbon | 10/11 | 2 / 10 hasta el 30/11; luego 4 / 20 | 1M | Razonamiento profundo, orientado a ingeniería de software y ciberseguridad. |
-| Gemini 4 Hydrogen | 12/11 | 1,50 / 7,50 | 1M | Reemplaza la línea "Flash"; es el modelo por defecto del agente de Antigravity y ofrece cuatro niveles de razonamiento. |
-| Gemini 4 Neon | 18/11 | 3 / 15 | 1M | Uso general; puede orquestar subagentes Hydrogen en paralelo. |
-| GPT-6.2 Astra | 17/11 | 8 / 40 | 1,05M | Disponible en Codex. |
+| Gemini 4 Carbon | 10/11 | 4 / 20 (2 / 10 hasta el 30/11) | 1M | Razonamiento profundo, orientado a ingeniería de software y ciberseguridad. |
+| Gemini 4 Hydrogen | 12/11 | 1,50 / 7,50 | 1M | Reemplaza la línea "Flash" y ofrece cuatro niveles de razonamiento. |
+| Gemini 4 Neon | 18/11 | 3 / 15 | 1M | Uso general; puede orquestar subagentes Hydrogen en paralelo. Es el modelo por defecto de Antigravity desde el 18/11. |
+| GPT-6.3 Astra | 11/12 | 8 / 40 | 1,05M | Programación compleja, diseño visual e investigación. Admite audio como entrada. Es el modelo por defecto de Codex CLI desde la versión 0.177.3. |
+| GPT-6.2 Astra | 17/11 | 8 / 40 | 1,05M | Versión anterior a GPT-6.3 Astra, con el mismo precio. |
 | GPT-6.2 Sol | 17/11 | 2 / 10 | 1,05M | Disponible en Codex. |
 
 En noviembre también se lanzaron Kimi K3.1 Pro (Moonshot, con pesos abiertos), Meta Muse Ember (09/11, modelo pequeño), Qwen4-Max (Alibaba, 16/11), Microsoft MAI Code 2 (17/11, especializado en código) y GLM-5.4 (Z.ai, 23/11).
 
-Retiros y cambios programados:
+Retiros y cambios de precio ya vigentes:
 
-- 30/11/2026: se retira Claude Sonnet 4.5 y se elimina el *fast mode* de Opus 4.8 en Claude Code.
-- 01/12/2026: se duplican los precios de Gemini 4 Carbon y Argon.
-- 11/12/2026: OpenAI desactiva `gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `gpt-5-pro`, `o3` y `o3-pro`.
-- 22/01/2027: se retira Claude Opus 4.5.
+- 30/11/2026: se retiró Claude Sonnet 4.5, cuyo reemplazo recomendado es Sonnet 5.5, y se eliminó el *fast mode* de Opus 4.8 en Claude Code.
+- 01/12/2026: se duplicaron los precios de Gemini 4 Carbon y Argon al terminar la tarifa de lanzamiento.
+- 11/12/2026: fecha de baja en la API de OpenAI de `gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `gpt-5-pro`, `o3` y `o3-pro`.
+- 15/12/2026: Google discontinuó Gemini 4 Argon, dos meses después de su lanzamiento (13/10). Las solicitudes de los proyectos existentes se redirigen a Gemini 4 Carbon, con sus tarifas; los proyectos nuevos no pueden usarlo.
+
+Cambios programados:
+
+- 12/01/2027: la escritura en caché de los modelos Gemini 4 pasa a costar 1,25 veces la tarifa base de entrada.
+- 22/01/2027: se retira Claude Opus 4.5, cuyo reemplazo recomendado es Opus 5.5.
 
 En un mes cambió la mitad de la tabla de modelos. El criterio de selección, en cambio, se mantuvo: se compara capacidad, costo y volumen, y se elige el modelo según la tarea. En proyectos que deben ser reproducibles, el modelo se fija por nombre y fecha.
 
 ### Herramientas de programación
 
-Claude Code (versiones 2.1.308 a 2.1.32x):
+Claude Code (versiones 2.1.308 a 2.1.351, esta última del 16/12):
 
 - Se reforzaron el sandbox y los permisos, con la incorporación de `blockWritesOutsideWorkingDirectories`.
 - `ultrathink` ejecuta el turno con esfuerzo xhigh, y la variable `CLAUDE_CODE_SUBAGENT_EFFORT` fija el esfuerzo de los subagentes.
 - El modo no interactivo (`claude -p`) devuelve el código de salida 1 ante errores, lo que facilita su uso en integración continua.
 - Los hooks del Agent SDK pueden bloquear una acción cuando fallan (`onFailure: "block"`).
 - Los servidores MCP pueden solicitar datos al usuario mediante formularios.
+- Los comandos que se ejecutan en el sandbox ya no leen por defecto las credenciales guardadas de SSH y de servicios en la nube (2.1.341, 09/12).
+- Las reglas de permiso como `Bash(rm *)` dejaron de cubrir esos comandos cuando los ejecuta `xargs`, y en macOS, Linux y WSL se rechaza el borrado con `rm` de la carpeta personal o del disco completo (2.1.347, 14/12).
+- El límite predeterminado de subagentes simultáneos por sesión pasó de 20 a 64, o a 32 en equipos con 4 GB de memoria o menos (2.1.349, 16/12).
 
-Codex (versiones 0.166 a 0.170):
+Codex (versiones 0.166 a 0.178):
 
 - En el DevDay 2026 (29/09) se presentaron una CLI renovada, entornos reutilizables en la nube (Codex Cloud) y revisiones de código automáticas.
 - Las versiones 0.168 y 0.169 (13/11) incorporaron paneles de conversación lateral, un centro de control de agentes y la configuración de proveedores de modelos desde la terminal.
+- La versión 0.175 (09/12) permite ejecutar tareas en la nube desde scripts con `codex exec --cloud`.
+- La versión 0.177.3 (11/12) adoptó GPT-6.3 Astra como modelo por defecto.
 
 Google Antigravity:
 
-- Orchestrator (12/11) alterna automáticamente entre Gemini 4 Carbon, para la planificación, y Hydrogen, para la ejecución, dentro de una misma tarea, con el fin de reducir costo y tiempo.
+- Orchestrator (12/11) alterna automáticamente entre Gemini 4 Carbon, para la planificación, y Hydrogen, para la ejecución, dentro de una misma tarea, con el fin de reducir costo y tiempo. Desde el 18/11 existe una variante que planifica con Gemini 4 Neon.
 - El comando `/swarm` coordina equipos de agentes en paralelo sobre varios *worktrees* para tareas de ingeniería de gran tamaño.
 
-GitHub Copilot (anuncios de GitHub Universe, 28/10/2026):
+GitHub Copilot (anuncios de GitHub Universe, 28/10/2026, y novedades de diciembre):
 
 - Copilot Fusion elige qué modelo, o qué combinación de modelos, resuelve cada paso de una tarea según lo que ese paso requiere: razonamiento, generación, depuración o uso de herramientas.
 - Copilot Projects permite ejecutar sesiones de agentes en paralelo sobre varios repositorios, con continuidad entre la aplicación, VS Code, la terminal y la web.
 - Con Agent Plugins 1.0 (agosto de 2026), un plugin construido una vez funciona en varias herramientas compatibles.
 - Según el informe Octoverse 2026, en septiembre más del 40 % de los pull requests comenzó con un borrador generado por un agente, frente al 17 % de marzo.
+- Desde el 15/12, las sesiones en la nube admiten *computer use*: Copilot ejecuta y prueba aplicaciones de escritorio y web, y comparte capturas y videos del resultado.
+- Agent Merge en la nube (15/12) puede resolver por sí solo comentarios de revisión y alertas de análisis de código en un pull request. Su uso no reemplaza la lectura del diff (P7).
 
 ### Estándares
 
@@ -876,10 +889,25 @@ Historia: Vaswani et al., *Attention Is All You Need* (2017); Lewis et al., *Ret
 - Help Net Security, OWASP y la inyección de prompts en producción (06/2026). <https://helpnetsecurity.com/2026/06/11/owasp-prompt-injection-ai-security-failures>
 - Software Mansion, *Agentic Engineering: Security* (trifecta letal). <https://agentic-engineering.swmansion.com/becoming-productive/security/>
 
+### Fuentes agregadas en la actualización de diciembre de 2026
+
+Consultadas el 16/12/2026:
+
+- Anthropic, *Model deprecations*. <https://platform.claude.com/docs/en/about-claude/model-deprecations>
+- Claude Code, documentación de *fast mode*. <https://code.claude.com/docs/en/fast-mode>
+- OpenAI, *Deprecations*. <https://developers.openai.com/api/docs/deprecations>
+- OpenAI, ficha de GPT-6.3 Astra. <https://developers.openai.com/api/docs/models/gpt-6.3-astra>
+- OpenAI, versiones publicadas de Codex. <https://github.com/openai/codex/releases>
+- Google, changelog de la API de Gemini. <https://ai.google.dev/gemini-api/docs/changelog>
+- Google, precios de la API de Gemini. <https://ai.google.dev/gemini-api/docs/pricing>
+- Google Antigravity, changelog. <https://antigravity.google/changelog>
+- GitHub, *computer use* de Copilot en la nube (15/12/2026). <https://github.blog/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/>
+- GitHub, Agent Merge en la nube (15/12/2026). <https://github.blog/changelog/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale/>
+
 ## Cómo citar este documento
 
 Formato APA (7.ª edición):
 
-Gómez, M. (2026). *IA generativa y programación agéntica (2026)* [Material de consulta, Complejidad Temporal y Patrones de Diseño, Ingeniería en Informática, Universidad Nacional Arturo Jauretche]. Recuperado el 28 de noviembre de 2026, de https://github.com/maurogmz/ia-programacion-asistida/blob/main/docs/01-ia-generativa-y-programacion-agentica.md
+Gómez, M. (2026). *IA generativa y programación agéntica (2026)* [Material de consulta, Complejidad Temporal y Patrones de Diseño, Ingeniería en Informática, Universidad Nacional Arturo Jauretche]. Recuperado el 16 de diciembre de 2026, de https://github.com/maurogmz/ia-programacion-asistida/blob/main/docs/01-ia-generativa-y-programacion-agentica.md
 
 Como el documento se actualiza periódicamente, al citarlo conviene indicar la fecha de consulta y la fecha de última actualización que figura en el [README](../README.md).

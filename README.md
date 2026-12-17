@@ -2,13 +2,13 @@
 
 Espacio de consulta sobre tecnologías de IA aplicadas al desarrollo de software, mantenido por la cátedra de **Complejidad Temporal y Patrones de Diseño (CTyPDS)** · Ingeniería en Informática · Universidad Nacional Arturo Jauretche (UNAJ).
 
-> Última actualización: **28/11/2026**
+> Última actualización: **16/12/2026**
 
 ## Contenido
 
 | Documento | Qué tiene |
 |---|---|
-| [IA generativa y programación agéntica](docs/01-ia-generativa-y-programacion-agentica.md) | Contenido completo de la clase (8 etapas, prácticas P1–P10), novedades de oct–nov 2026, conceptos complementarios, glosario y fuentes. |
+| [IA generativa y programación agéntica](docs/01-ia-generativa-y-programacion-agentica.md) | Contenido completo de la clase (8 etapas, prácticas P1–P10), novedades de oct–dic 2026, conceptos complementarios, glosario y fuentes. |
 | [ejemplos/](ejemplos/) | Archivos listos para copiar: AGENTS.md, CLAUDE.md, hooks, subagente revisor, skill y CI. |
 | [CHANGELOG.md](CHANGELOG.md) | Registro de cada actualización del repositorio. |
 
